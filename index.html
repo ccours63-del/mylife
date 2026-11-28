@@ -1312,7 +1312,7 @@ const monthName=d=>parse(d).toLocaleDateString(LOC,{month:'long'});
 const monthsOfYear=y=>[...Array(12)].map((_,m)=>daysBetween(new Date(y,m,1),new Date(y,m+1,0)));
 
 const PR=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','العادة'],['money','الأموال'],['study','الدراسة'],['social','السوشل']];
+const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['money','الأموال'],['study','الدراسة'],['social','السوشل']];
 
 let data={prayers:{},habit:{},notes:{},docs:[],days:{},hnotes:{},hgoal:0,quran:{},hcol:'#4FC48B',hbad:'#F2726C'};
 let ui={tab:'home',period:'day',anchor:today(),modal:null,confirm:null,focus:null,editing:null,anim:false,pop:null};
@@ -2148,7 +2148,7 @@ function streaks(){
 }
 function viewHabit(){
   const k=ui.hb==='sl'?'sl':ui.hb==='ey'?'ey':'h';
-  return`<div class="hbw"><div class="seg">${[['h','العادة'],['sl','Sleeping'],['ey','Eyes']].map(([v,n])=>`<button data-act="hbtab" data-v="${v}" class="${k===v?'on':''}">${n}</button>`).join('')}</div>${k==='sl'?viewSleep():k==='ey'?viewEyes():viewHabit0()}</div>`;
+  return`<div class="hbw"><div class="seg">${[['h','Gym'],['sl','Sleeping'],['ey','Eyes']].map(([v,n])=>`<button data-act="hbtab" data-v="${v}" class="${k===v?'on':''}">${n}</button>`).join('')}</div>${k==='sl'?viewSleep():k==='ey'?viewEyes():viewHabit0()}</div>`;
 }
 function viewHabit0(){
   const t=today(),st=streaks();ui.hm=ui.hm||t;
