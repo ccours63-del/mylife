@@ -1331,6 +1331,7 @@ const SY={cfg:(()=>{try{return JSON.parse(localStorage.getItem(SYK)||'{}')||{}}c
 SY.d0=!!SY.cfg.d;SY.dirty=SY.d0;
 let syT=0;
 const syCfg=()=>{try{localStorage.setItem(SYK,JSON.stringify(SY.cfg))}catch(e){}};
+try{const m=location.hash.match(/[#&]sync=([\w-]+)/);if(m){if(!SY.cfg.t){SY.cfg.t=m[1];syCfg()}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 async function syApi(path,opt){
   const o=Object.assign({headers:{'Authorization':'Bearer '+SY.cfg.t,'Accept':'application/vnd.github+json','Content-Type':'application/json'}},opt||{});
   o.cache='no-cache';const r=await fetch('https://api.github.com'+path,o);
@@ -1472,6 +1473,29 @@ async function syPull(){
   }catch(e){}
   SY.pulling=false;syRender();
 }
+/* ---------- cloud sync: study photos & files (second private gist) ---------- */
+const SF={busy:false,sig:''},SYFD='my-life-app-files';
+const sfKeys=()=>{const k=[];((data.uni&&data.uni.subj)||[]).forEach(s=>{s.ph.forEach(p=>{k.push('th-'+p.id,'ph-'+p.id)});s.items.forEach(i=>{if(i.t==='file')k.push('fl-'+i.id)})});return k};
+const sfEnc=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res((b.type||'')+'\n'+String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+const sfDec=t=>{const i=t.indexOf('\n'),ty=t.slice(0,i),bin=atob(t.slice(i+1).trim()),u=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);return new Blob([u],{type:ty})};
+async function sfSync(){
+  if(!SY.cfg.t||!SY.ready||SF.busy)return;
+  const want=sfKeys(),sig=want.join();if(sig===SF.sig&&SY.cfg.fg)return;
+  SF.busy=true;let got=0,fail=false;
+  try{
+    if(!SY.cfg.fg){const L=await syApi('/gists?per_page=100');const f=L.find(x=>x.description===SYFD);
+      if(f)SY.cfg.fg=f.id;else{const r=await syApi('/gists',{method:'POST',body:JSON.stringify({description:SYFD,public:false,files:{'index.txt':{content:'my-life files'}}})});SY.cfg.fg=r.id}syCfg()}
+    const g=await syApi('/gists/'+SY.cfg.fg),F=g.files||{};
+    for(const k of want){const f=F[k+'.txt'];if(!f)continue;
+      try{if(await FDB.get(k))continue;let c=f.content;if(f.truncated||c==null)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();await FDB.put(k,sfDec(c));got++}catch(e){fail=true}}
+    for(const k of want){if(F[k+'.txt'])continue;
+      try{const b=await FDB.get(k);if(!b||b.size>14e6)continue;await syApi('/gists/'+SY.cfg.fg,{method:'PATCH',body:JSON.stringify({files:{[k+'.txt']:{content:await sfEnc(b)}}})});F[k+'.txt']=1}catch(e){fail=true}}
+    if(!fail)SF.sig=sig;
+  }catch(e){if(e&&e.status===404){SY.cfg.fg='';syCfg()}}
+  SF.busy=false;if(got){document.querySelectorAll('img[data-th]').length&&render()}
+}
+setInterval(()=>{if(document.visibilityState==='visible')sfSync()},30000);
+setTimeout(sfSync,6000);
 /* cloud version history (GitHub keeps every save) */
 async function syHist(){
   try{const L=await syApi('/gists/'+SY.cfg.g+'/commits?per_page=20');SY.hist=L.map(x=>({v:x.version,t:x.committed_at}));}
@@ -1524,7 +1548,7 @@ function syHistList(){
 function syBlock(){
   if(SY.cfg.t){
     const txt=SY.st==='ok'?`✓ متصلة${SY.t?' · آخر مزامنة '+syTime():''}`:SY.st==='busy'?'جارٍ المزامنة…':SY.st==='conflict'?'⚠️ تعارض مع نسخة السحابة':SY.st==='err'?'⚠️ '+SY.msg:'غير متصلة';
-    return`<div class="syb"><b>☁️ المزامنة التلقائية</b><p class="muted" style="margin:4px 0 8px">${txt}<br>تتزامن بياناتك تلقائياً بين الهاتف والكمبيوتر: ما تكتبه في أحدهما يظهر في الآخر خلال ثوانٍ. لإعادتها على جهاز جديد أو بعد مسح المتصفح: افتح هذه النافذة والصق نفس الرمز.</p><div class="acts"><button class="btn ghost" data-act="sysync">مزامنة الآن</button><button class="btn ghost" data-act="syhist">النسخ السابقة</button><button class="btn ghost" data-act="sooff">فصل</button></div>${syHistList()}</div>`}
+    return`<div class="syb"><b>☁️ المزامنة التلقائية</b><p class="muted" style="margin:4px 0 8px">${txt}<br>تتزامن بياناتك تلقائياً بين الهاتف والكمبيوتر: ما تكتبه في أحدهما يظهر في الآخر خلال ثوانٍ. لإعادتها على جهاز جديد أو بعد مسح المتصفح: افتح هذه النافذة والصق نفس الرمز.</p><div class="acts"><button class="btn ghost" data-act="sysync">مزامنة الآن</button><button class="btn ghost" data-act="syhist">النسخ السابقة</button><button class="btn ghost" data-act="sooff">فصل</button></div><div class="acts" style="margin-top:8px"><button class="btn" data-act="sylink">🔖 نسخ رابط الاستعادة</button></div><p class="muted" style="font-size:11.5px;margin-top:6px">احفظ الرابط كإشارة مرجعية (Bookmark) في المتصفح: الإشارات لا تُمسح مع السجل. بعد أي مسح افتحه ويعود كل شيء تلقائياً (الجدول والغيابات والدروس والصور والملفات). لا تشاركه مع أحد.</p>${syHistList()}</div>`}
   return`<div class="syb"><b>☁️ مزامنة تلقائية — تبقى بياناتك حتى لو حُذف Chrome</b>
 <ol class="muted" style="margin:6px 0 8px;padding-inline-start:20px;font-size:12.5px;line-height:1.8"><li>سجّل حساباً مجانياً في github.com</li><li>Settings ← Developer settings ← Personal access tokens ← Tokens (classic) ← Generate new token</li><li>فعّل صلاحية <b>gist</b> فقط واجعل المدة بلا انتهاء</li><li>انسخ الرمز والصقه هنا، واحفظه في مكان آمن لتعيد استخدامه</li></ol>
 <input id="syt" dir="ltr" placeholder="ghp_xxxxxxxx" autocomplete="off"><div class="acts" style="margin-top:8px"><button class="btn" data-act="syon">ربط وبدء المزامنة</button></div>
@@ -2147,8 +2171,8 @@ function streaks(){
   return{cur,best,since};
 }
 function viewHabit(){
-  const k=ui.hb==='sl'?'sl':ui.hb==='ey'?'ey':'h';
-  return`<div class="hbw"><div class="seg">${[['h','Gym'],['sl','Sleeping'],['ey','Eyes']].map(([v,n])=>`<button data-act="hbtab" data-v="${v}" class="${k===v?'on':''}">${n}</button>`).join('')}</div>${k==='sl'?viewSleep():k==='ey'?viewEyes():viewHabit0()}</div>`;
+  const k=ui.hb==='ey'?'ey':'h';
+  return`<div class="hbw"><div class="seg">${[['h','Gym'],['ey','Eyes']].map(([v,n])=>`<button data-act="hbtab" data-v="${v}" class="${k===v?'on':''}">${n}</button>`).join('')}</div>${k==='sl'?viewSleep():k==='ey'?viewEyes():viewHabit0()}</div>`;
 }
 function viewHabit0(){
   const t=today(),st=streaks();ui.hm=ui.hm||t;
@@ -3053,6 +3077,8 @@ function handle(a,D){
     case 'tbrs':{data.tb=null;ui.tbf=null;save();tbRefresh();return false}
     case 'ovclose':return false;
     case 'copybk':{const ta=$('#bk');ta.select();try{navigator.clipboard.writeText(ta.value)}catch(e){try{document.execCommand('copy')}catch(_){}}$('#err').textContent='تم تحديد النص ونسخه.';$('#err').style.color='var(--good)';return false}
+    case 'sylink':{const u=location.origin+location.pathname+'#sync='+SY.cfg.t;
+      (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>hToast('✓ نُسخ الرابط. الصقه في إشارة مرجعية'),()=>prompt('انسخ هذا الرابط واحفظه كإشارة مرجعية:',u));return false}
     case 'syon':{const t=($('#syt')||{}).value;const v=(t||'').trim();
       if(!v){const E=$('#err');if(E)E.textContent='الصق الرمز أولاً.';return false}
       SY.cfg={t:v};syCfg();SY.ready=false;SY.pend=null;SY.dirty=true;syInit();ui.modal='backup';break}
@@ -3159,7 +3185,7 @@ const stType=t=>{t=(t||'').trim();if(!t||t==='/')return'';return/^TD\b/i.test(t)
 const stTag={td:'TD',tp:'TP',cr:'محاضرة'};
 function viewStudy(){
   const tab=ui.st||'tt';
-  return`<div class="study"><div class="seg">${[['tt','الجدول'],['sj','الدروس'],['ex','الامتحانات'],['ab','الغيابات'],['bd','اللوحة']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='sj'?stSJ():tab==='ex'?stEX():tab==='bd'?viewBoards():stAB()}</div>`;
+  return`<div class="study"><div class="seg">${[['tt','الجدول'],['sj','الدروس'],['ex','الامتحانات'],['ab','الغيابات']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='sj'?stSJ():tab==='ex'?stEX():stAB()}</div>`;
 }
 function stTT(){
   const u=data.uni,td=new Date().getDay(),sd=ui.sd??(td<5?td:0);
