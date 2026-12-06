@@ -1285,26 +1285,17 @@ input:focus,textarea:focus{box-shadow:none}
 .vk-d.td:not(.ok) i{animation:vkPulse 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.page.enter .vk-r,.page.enter .vk-o,.page.enter .vk-d,.vk-d.td:not(.ok) i{animation:none}}
 
-.icb.dot{position:relative}.icb.dot::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
-.sheet.accs{max-height:94vh}.ov.noanim,.sheet.noanim{animation:none}
-.acnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
-.acnav button{width:38px;height:38px;border-radius:12px;background:var(--soft);font-size:18px}.acnav button:disabled{opacity:.35}
-.acnav b{font-size:20px;direction:ltr}
-.acg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.acx{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.acx i{font-style:normal;font-size:18px}.acx b{font-size:19px}.acx span{color:var(--muted);font-size:13px;font-weight:600}.acx small{color:var(--muted);font-size:11.5px}
-.acl{display:grid;gap:6px}
-.acr{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.acr>div{flex:1;min-width:0;display:flex;flex-direction:column}.acr small{color:var(--muted);font-size:11px}
-.acr.ok span{text-decoration:line-through;opacity:.6}
-.ack{width:26px;height:26px;border-radius:8px;border:1.6px solid var(--line);display:grid;place-items:center;color:var(--accent-ink);flex:none;font-weight:800}
-.acr.ok .ack{background:var(--accent);border-color:var(--accent)}
-.acd{color:var(--muted);padding:4px 6px}
-.acadd{display:flex;gap:6px;margin-top:8px}.acadd select{width:auto;flex:none;max-width:104px}.acadd .btn{padding:9px 14px}
+.icb.acdot{position:relative}.icb.acdot::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.icb.on{color:var(--accent);border-color:var(--accent)}
+.dk-in.noind .dk-ind{opacity:0}
+.pbtns{gap:4px}.pbtns .pb{padding:8px 7px;font-size:13px;white-space:nowrap}
+.pb.on3{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 28%,var(--soft));color:var(--ink)}
+.dot.s3{background:color-mix(in srgb,var(--accent) 50%,var(--soft));border-color:var(--accent)}
+.p5 .stat{padding:8px 3px;text-align:center}.p5 .stat b{font-size:19px}.p5 .stat span{font-size:11px}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="tb-in"><span class="brand">My Life</span><div class="tb-btns"><button class="icb" data-act="modal" data-v="acc" aria-label="محاسبة السنة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6M9 13.2l2 2 4-4.4"/></svg></button><button class="icb" data-act="modal" data-v="lock" aria-label="قفل التطبيق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button class="icb" data-act="modal" data-v="backup" aria-label="نسخة احتياطية / استيراد"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button></div></div></header>
+<header class="topbar"><div class="tb-in"><span class="brand">My Life</span><div class="tb-btns"><button class="icb" data-act="accopen" aria-label="المحاسبة السنوية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6M9 13.2l2 2 4-4.4"/></svg></button><button class="icb" data-act="modal" data-v="lock" aria-label="قفل التطبيق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button class="icb" data-act="modal" data-v="backup" aria-label="نسخة احتياطية / استيراد"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button></div></div></header>
 <main id="app"></main>
 <nav class="dock" id="nav" aria-label="التنقل"></nav>
 <div id="modal"></div>
@@ -1620,7 +1611,8 @@ function fixData(){
   data.board.list=data.board.list.filter(b=>b&&b.id);
   data.board.list.forEach(b=>{b.n=String(b.n||'لوحة');if(!Array.isArray(b.items))b.items=[];if(!Array.isArray(b.links))b.links=[];b.items=b.items.filter(i=>i&&i.id&&isFinite(i.x)&&isFinite(i.y)&&isFinite(i.w)&&isFinite(i.h));b.links=b.links.filter(l=>l&&l.id&&l.a&&l.b)});
   if(!data.quran||typeof data.quran!=='object'||Array.isArray(data.quran))data.quran={};
-  if(!data.acc||typeof data.acc!=='object'||Array.isArray(data.acc))data.acc={};
+  if(!data.acd||typeof data.acd!=='object'||Array.isArray(data.acd))data.acd={};
+  Object.keys(data.acd).forEach(k=>{const x=data.acd[k];if(!x||typeof x!=='object'||!Array.isArray(x.blocks))delete data.acd[k]});
   if(!/^#[0-9a-f]{6}$/i.test(data.hcol||''))data.hcol='#4FC48B';
   if(!/^#[0-9a-f]{6}$/i.test(data.hbad||''))data.hbad='#F2726C';
   applyHabitColor();
@@ -2143,11 +2135,11 @@ const getQ=(d,k)=>!!((data.quran[d]||{})[k]);
 const setQ=(d,k)=>{const r=data.quran[d]=data.quran[d]||{};if(r[k])delete r[k];else r[k]=1;if(!Object.keys(r).length)delete data.quran[d];save()};
 const qCount=d=>PR.filter(([k])=>getQ(d,k)).length;
 function prayerStats(days){
-  const t=today(),past=days.filter(d=>d<=t);let c=0,full=0,jam=0;
-  past.forEach(d=>{const n=dayCount(d);c+=n;if(n===5)full++;PR.forEach(([k])=>{if(getP(d,k)===2)jam++})});
+  const t=today(),past=days.filter(d=>d<=t);let c=0,full=0,jam=0,ot=0;
+  past.forEach(d=>{const n=dayCount(d);c+=n;if(n===5)full++;PR.forEach(([k])=>{const v=getP(d,k);if(v===2)jam++;if(v===3)ot++})});
   const tot=past.length*5;
   const q=past.reduce((a,d)=>a+qCount(d),0);
-  return{c,tot,full,jam,q,pct:tot?Math.round(c/tot*100):0};
+  return{c,tot,full,jam,ot,q,pct:tot?Math.round(c/tot*100):0};
 }
 function viewPrayers(){
   const{days}=range(),t=today(),st=prayerStats(days);let h=periodBar();
@@ -2156,11 +2148,12 @@ function viewPrayers(){
     h+=ptCard(d);
     h+=`<div class="card">${PR.map(([k,n])=>{const v=getP(d,k);return`<div class="prow"><span class="pname">${n}</span><div class="pbtns">
 <button class="pb ${v===1?'on1':''}" data-act="pset" data-d="${d}" data-k="${k}" data-v="1" ${d>t?'disabled':''}>صلّيت</button>
+<button class="pb ${v===3?'on3':''}" data-act="pset" data-d="${d}" data-k="${k}" data-v="3" ${d>t?'disabled':''}>في الوقت</button>
 <button class="pb ${v===2?'on2':''}" data-act="pset" data-d="${d}" data-k="${k}" data-v="2" ${d>t?'disabled':''}>جماعة</button>
 <button class="pb ${getQ(d,k)?'onq':''}" data-act="qset" data-d="${d}" data-k="${k}" ${d>t?'disabled':''}>📖 قرآن</button></div></div>`}).join('')}</div>
 <div class="card"><div class="big"><bdi dir="ltr">${dayCount(d)} / 5</bdi></div><p class="muted" style="text-align:center;margin-top:4px">📖 قراءة القرآن: <bdi dir="ltr">${qCount(d)} / 5</bdi></p></div>`;
   }else{
-    h+=`<div class="grid3" style="grid-template-columns:repeat(4,1fr)"><div class="stat"><b>${st.pct}%</b><span>الالتزام</span></div><div class="stat"><b>${st.full}</b><span>أيام كاملة</span></div><div class="stat"><b>${st.jam}</b><span>في جماعة</span></div><div class="stat"><b class="good">${st.q}</b><span>قرآن</span></div></div>`;
+    h+=`<div class="grid3 p5" style="grid-template-columns:repeat(5,1fr)"><div class="stat"><b>${st.pct}%</b><span>الالتزام</span></div><div class="stat"><b>${st.full}</b><span>أيام كاملة</span></div><div class="stat"><b>${st.ot}</b><span>في الوقت</span></div><div class="stat"><b>${st.jam}</b><span>في جماعة</span></div><div class="stat"><b class="good">${st.q}</b><span>قرآن</span></div></div>`;
     if(ui.period==='week'){
       h+=`<div class="card"><div class="wgrid"><div></div>${days.map(d=>`<div class="wh">${parse(d).toLocaleDateString(LOC,{weekday:'short'})}<small>${+d.slice(8)}</small></div>`).join('')}
 ${PR.map(([k,n])=>`<div class="wn">${n}</div>`+days.map(d=>`<button class="dot s${getP(d,k)}" data-act="pcycle" data-d="${d}" data-k="${k}" ${d>t?'disabled':''} aria-label="${n}"></button>`).join('')).join('')}<div class="wn">📖 قرآن</div>${days.map(d=>`<div class="qn">${qCount(d)||''}</div>`).join('')}</div></div>`;
@@ -2777,7 +2770,6 @@ function closeEditor(){
 
 /* ---------- modal ---------- */
 function modalHtml(){
-if(ui.modal==='acc')return accModal();
   if(ui.modal==='hnote')return hnoteModal();
   if(ui.modal==='hcolor')return hcolorModal();
   if(ui.modal==='ptset')return ptModal();
@@ -2824,7 +2816,7 @@ function buildNav(){
   $('#nav').innerHTML=`<div class="dk-in" id="dk"><span class="dk-ind"></span>${TABS.map(([k,n])=>`<button class="dk-b" data-act="tab" data-v="${k}" data-t="${k}">${ico(k)}<span>${n}</span></button>`).join('')}</div>`;
 }
 function updateNav(){
-  $('#dk').style.setProperty('--i',TABS.findIndex(t=>t[0]===ui.tab));
+  {const ix=TABS.findIndex(t=>t[0]===ui.tab);$('#dk').style.setProperty('--i',ix);$('#dk').classList.toggle('noind',ix<0)}
   document.querySelectorAll('.dk-b').forEach(b=>{const on=b.dataset.t===ui.tab;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
 }
 
@@ -2839,14 +2831,15 @@ function stickyFix(){
 addEventListener('resize',()=>{try{stickyFix()}catch(e){}});
 /* ---------- render ---------- */
 function render(){
-  const V={home:viewHome,prayers:viewPrayers,habit:viewHabit,study:viewStudy,social:viewSocial,money:viewMoney};
+  const V={acc:viewAcc,home:viewHome,prayers:viewPrayers,habit:viewHabit,study:viewStudy,social:viewSocial,money:viewMoney};
   const anim=ui.anim;ui.anim=false;
-  const title=ui.tab==='home'?'':`<h1 class="ptitle">${TABS.find(t=>t[0]===ui.tab)[1]}</h1>`;
+  const title=ui.tab==='home'?'':ui.tab==='acc'?'<h1 class="ptitle">المحاسبة السنوية</h1>':`<h1 class="ptitle">${TABS.find(t=>t[0]===ui.tab)[1]}</h1>`;
   $('#app').innerHTML=`<div class="page ${anim?'enter':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${V[ui.tab]()}</div>`;
   updateNav();
   if(ui.tab==='home')mountHome();
   if(ui.tab==='habit'){if(ui.hb==='sl')mountSleep();else if(ui.hb==='ey')mountStudy();else mountHabit()}
   if(ui.tab==='prayers')mountPrayers();
+  if(ui.tab==='acc')mountAcc();
   if(ui.tab==='social')mountSocial();
   if(ui.tab==='study')mountStudy();
   if(ui.tab==='social')mountVid();
@@ -2876,7 +2869,7 @@ function handle(a,D){
     case 'openmonth':ui.anchor=D.d;ui.period='month';break;
     case 'pset':setP(D.d,D.k,getP(D.d,D.k)===+D.v?0:+D.v);break;
     case 'qset':setQ(D.d,D.k);hVib(10);break;
-    case 'pcycle':setP(D.d,D.k,(getP(D.d,D.k)+1)%3);break;
+    case 'pcycle':{const O=[0,1,3,2],i=O.indexOf(getP(D.d,D.k));setP(D.d,D.k,O[(i+1)%4]);break}
     case 'hset':if(data.habit[D.d]===D.v)delete data.habit[D.d];else data.habit[D.d]=D.v;save();break;
     case 'hcycle':{const c=data.habit[D.d],n=!c?'c':c==='c'?'r':null;if(n)data.habit[D.d]=n;else delete data.habit[D.d];save();hVib(n==='r'?[20,40,20]:12);
       if(n==='c'){const cur=streaks().cur;ui.burst={sel:`[data-act="hcycle"][data-d="${D.d}"]`,cur,big:MILES.includes(cur)}}break}
@@ -3088,11 +3081,9 @@ function handle(a,D){
       if(ok&&d===today())ui.burst={sel:'[data-act="sovtoday"]',big:true,msg:'🎉 فيديو اليوم تم!'};
       ui.modal=null;save();break}
     case 'sopdel':{if(!confirm('حذف هذا الفيديو؟'))return false;data.soc.vids=data.soc.vids.filter(x=>x.id!==ui.soid);ui.modal=null;save();break}
-    case 'accy':accKeep();ui.acy=accY()+(+D.v);break;
-    case 'accadd':{const i=$('#acgt'),s=$('#accga');if(!i||!s)return false;ui.acga=+s.value||0;const t=i.value.trim();if(!t)return false;accKeep();accRec(accY()).plan.push({id:uid(),a:ACA[ui.acga]||ACA[6],t,done:false});save();ui.focus='#acgt';hVib(10);break}
-    case 'acctog':{accKeep();const g=accRec(+D.y).plan.find(x=>x.id===D.id);if(g){g.done=!g.done;save();hVib(10)}break}
-    case 'accdel':{accKeep();const r=accRec(+D.y);r.plan=r.plan.filter(x=>x.id!==D.id);save();break}
-    case 'modal':ui.modal=D.v;if(D.v==='acc'){ui.acre=0;ui.acsc=0}break;
+    case 'accopen':if(ui.tab==='acc'){ui.tab=ui.accBack||'home'}else{ui.accBack=ui.tab;ui.tab='acc';ui.acy=accCY()}ui.anim=true;window.scrollTo(0,0);break;
+    case 'accy':ui.acy=accY()+(+D.v);ui.anim=true;window.scrollTo(0,0);break;
+    case 'modal':ui.modal=D.v;break;
     case 'close':ui.modal=null;ui.tbf=null;break;
     case 'tbset':ui.modal='tbset';ui.tbf=null;break;
     case 'tbmv':{const o=(tbOrder()||tbAll()).slice(),i=o.indexOf(D.c),j=i+(+D.v);if(i<0||j<0||j>=o.length)return false;
@@ -3956,67 +3947,27 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')rdGo(RD.n+(RD.b.rtl?-1:1));else if(e.key==='ArrowLeft')rdGo(RD.n-(RD.b.rtl?-1:1));
   else if(e.key==='Escape'){if(!$('#rdsh').hidden)rdSheet('');else rdClose()}
 });
-/* ---------- yearly accountability (المحاسبة السنوية) ---------- */
-const ACQ=[['q1','ما أبرز ما أنجزتُه هذه السنة؟'],['q2','أين قصّرتُ، وما السبب الحقيقي؟'],['q3','ما أهم درس تعلّمتُه؟'],['q4','ما النعم التي أشكر الله عليها؟'],['q5','ما الذي أتركه خلفي ولا أحمله للسنة القادمة؟']];
-const ACA=['الدين','الدراسة','المال','الصحة','المشاريع','العلاقات','أخرى'];
+/* ---------- yearly accountability: blank page with the Home editor ---------- */
 const accCY=()=>new Date().getFullYear();
-const accY=()=>Math.max(2020,Math.min(accCY(),ui.acy||accCY()));
-function accGet(y){const r=(data.acc&&data.acc[y])||{};return{f:(r.f&&typeof r.f==='object')?r.f:{},plan:Array.isArray(r.plan)?r.plan:[]}}
-function accRec(y){if(!data.acc||typeof data.acc!=='object'||Array.isArray(data.acc))data.acc={};const r=data.acc[y]||(data.acc[y]={});if(!r.f||typeof r.f!=='object'||Array.isArray(r.f))r.f={};if(!Array.isArray(r.plan))r.plan=[];return r}
-function accKeep(){const s=document.querySelector('.sheet.accs');ui.acsc=s?s.scrollTop:0;ui.acre=1}
+const accY=()=>Math.max(2020,Math.min(accCY()+1,ui.acy||accCY()));
+function viewAcc(){
+  const y=accY();
+  return`<div class="nav"><button data-act="accy" data-v="-1" aria-label="السنة السابقة">›</button><div class="nav-l">${y}</div><button data-act="accy" data-v="1" aria-label="السنة التالية" ${y>=accCY()+1?'disabled':''}>‹</button></div>
+<div class="edroot day" data-date="acc-${y}">${toolsBar()}
+<div class="ed-blocks"></div>
+<div class="ed-tail"></div>
+<div class="slash" hidden></div></div>`;
+}
+function mountAcc(){
+  const root=document.querySelector('.edroot.day');if(!root)return;const y=accY();
+  mountEditor(root,()=>data.acd[y]||{title:'',blocks:[{id:uid(),type:'text',html:'',done:false}]},()=>data.acd[y]||(data.acd[y]={title:'',blocks:[],updated:0}));
+}
 function accPost(){
-  const s=document.querySelector('.sheet.accs');if(s&&ui.acsc)s.scrollTop=ui.acsc;ui.acsc=0;ui.acre=0;
-  const b=document.querySelector('.icb[data-v="acc"]');if(!b)return;
-  const n=new Date(),r=accGet(n.getFullYear()),filled=Object.values(r.f).some(v=>String(v).trim());
-  b.classList.toggle('dot',n.getMonth()>=10&&!filled);
+  const b=document.querySelector('.icb[data-act="accopen"]');if(!b)return;
+  const n=new Date(),doc=data.acd&&data.acd[n.getFullYear()],filled=!!doc&&(doc.blocks||[]).some(x=>stripHtml(x.html));
+  b.classList.toggle('acdot',n.getMonth()>=10&&!filled);
+  b.classList.toggle('on',ui.tab==='acc');
 }
-function accStats(y){
-  const P=y+'-',leap=(y%4===0&&y%100!==0)||y%400===0;
-  const dn=y===accCY()?Math.round((parse(today())-new Date(y,0,1))/864e5)+1:(leap?366:365);
-  const T=[];
-  let pr=0,jm=0;
-  Object.keys(data.prayers).forEach(d=>{if(d.startsWith(P))PR.forEach(([k])=>{const v=getP(d,k);if(v>0)pr++;if(v===2)jm++})});
-  if(pr)T.push(['🕌','نسبة الصلوات',`<bdi dir="ltr">${Math.min(100,Math.round(pr/(dn*5)*100))}%</bdi>`,`${nf(pr)} صلاة · ${nf(jm)} جماعة`]);
-  let qs=0,qd=0;
-  Object.keys(data.quran).forEach(d=>{if(d.startsWith(P)){const n=PR.filter(([k])=>getQ(d,k)).length;if(n){qs+=n;qd++}}});
-  if(qs)T.push(['📖','قراءة القرآن',`${nf(qd)} يوم`,`${nf(qs)} جلسة`]);
-  let hc=0,hr=0,run=0,best=0,prev=null;
-  Object.keys(data.habit).filter(d=>d.startsWith(P)).sort().forEach(k=>{const v=data.habit[k];if(v==='r')hr++;if(v==='c'){hc++;run=(prev&&fmt(addDays(parse(prev),1))===k)?run+1:1;prev=k;best=Math.max(best,run)}});
-  if(hc||hr)T.push(['🛡','أيام الالتزام',nf(hc),`أطول سلسلة ${nf(best)} · تعثّر ${nf(hr)}`]);
-  const sl=Object.keys(data.sleep.log).filter(d=>d.startsWith(P));
-  if(sl.length){const a=sl.reduce((s,d)=>s+data.sleep.log[d].h,0)/sl.length;T.push(['🌙','متوسط النوم',`<bdi dir="ltr">${Math.round(a*10)/10}</bdi> ساعة`,`${nf(sl.length)} ليلة مسجّلة`])}
-  const L=data.fin.tx.filter(x=>x.d.startsWith(P)),inc=mSum(L,'in'),exp=mSum(L,'out');
-  if(L.length){
-    const c={};L.filter(x=>x.k==='out').forEach(x=>{c[x.c]=(c[x.c]||0)+x.a});
-    const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
-    T.push(['💰','الدخل',money(inc),'']);
-    T.push(['💸','المصروف',money(exp),`الصافي ${money(inc-exp)}${top?' · الأكثر: '+esc(top[0]):''}`]);
-  }
-  const vd=data.soc.vids.filter(v=>v.ok&&v.d.startsWith(P)).length;
-  if(vd)T.push(['🎬','فيديوهات منجزة',nf(vd),'']);
-  const nd=Object.keys(data.days).filter(d=>d.startsWith(P)&&((data.days[d]||{}).blocks||[]).some(b=>stripHtml(b.html))).length;
-  if(nd)T.push(['📝','أيام دوّنتَ فيها',nf(nd),'']);
-  return T;
-}
-const accRow=(g,py,del)=>`<div class="acr ${g.done?'ok':''}"><button class="ack" data-act="acctog" data-y="${py}" data-id="${g.id}" aria-label="تم">${g.done?'✓':''}</button><div><small>${esc(g.a)}</small><span>${esc(g.t)}</span></div>${del?`<button class="acd" data-act="accdel" data-y="${py}" data-id="${g.id}" aria-label="حذف">✕</button>`:''}</div>`;
-function accModal(){
-  const y=accY(),r=accGet(y),pv=accGet(y-1).plan,na=ui.acre?'noanim':'';
-  const tiles=accStats(y);
-  const tl=tiles.length?`<div class="acg">${tiles.map(([i,l,v,s])=>`<div class="acx"><i>${i}</i><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`).join('')}</div>`:`<div class="empty">لا توجد أرقام مسجّلة لسنة ${y} بعد.</div>`;
-  const prev=pv.length?`<label class="fl">ما خطّطتَ له في ${y-1} · ${nf(pv.filter(g=>g.done).length)}/${nf(pv.length)} تحقّق</label><div class="acl">${pv.map(g=>accRow(g,y-1,false)).join('')}</div>`:'';
-  const qs=ACQ.map(([k,q])=>`<label class="fl">${q}</label><textarea dir="auto" data-acf="${k}" data-y="${y}" placeholder="اكتب بصدق…" style="min-height:76px">${esc(r.f[k]||'')}</textarea>`).join('');
-  const plan=r.plan.length?`<div class="acl">${r.plan.map(g=>accRow(g,y,true)).join('')}</div>`:`<div class="muted" style="font-size:13px">لم تضف أهدافاً بعد.</div>`;
-  const add=`<div class="acadd"><select id="accga" aria-label="المجال">${ACA.map((a,i)=>`<option value="${i}" ${(ui.acga||0)===i?'selected':''}>${a}</option>`).join('')}</select><input id="acgt" data-enter="accadd" dir="auto" placeholder="هدف لسنة ${y+1}…" autocomplete="off"><button class="btn" data-act="accadd" aria-label="إضافة">＋</button></div>`;
-  return`<div class="ov ${na}" data-act="ovclose"><div class="sheet accs ${na}" role="dialog" aria-modal="true"><h3>🧭 محاسبة السنة</h3>
-<div class="acnav"><button data-act="accy" data-v="-1" aria-label="السنة السابقة">›</button><b>${y}</b><button data-act="accy" data-v="1" aria-label="السنة التالية" ${y>=accCY()?'disabled':''}>‹</button></div>
-<label class="fl">حصاد ${y} · من بياناتك</label>${tl}
-${prev}
-<label class="fl" style="margin-top:18px">محاسبة النفس</label>${qs}
-<label class="fl" style="margin-top:18px">خطة ${y+1}</label>${plan}${add}
-<label class="fl">نيّتي وكلمتي للسنة القادمة</label><textarea dir="auto" data-acf="intent" data-y="${y}" placeholder="كلمة أو جملة تلخّص ما تريده في ${y+1}…" style="min-height:70px">${esc(r.f.intent||'')}</textarea>
-<div class="acts"><button class="btn" data-act="close">تم</button></div></div></div>`;
-}
-document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.acf)return;accRec(+t.dataset.y).f[t.dataset.acf]=t.value;save()});
 
 /* ---------- money & projects ---------- */
 const MCAT={out:['طعام','مواصلات','اتصالات','ترفيه','دراسة','ملابس','صحة','أخرى'],in:['عمل','من الأهل','هدية','أخرى']};
