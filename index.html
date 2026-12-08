@@ -126,7 +126,7 @@ h1{font-size:30px;font-weight:800}
 .tag.late{background:var(--bad);color:#fff}
 /* nav + modal */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.bnav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.bnav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .bnav button{padding:13px 0 11px;font-size:11px;font-weight:600;color:var(--muted);border-top:3px solid transparent}
 .bnav button.on{color:var(--accent);border-top-color:var(--accent)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
@@ -215,8 +215,8 @@ button:active:not(:disabled){transform:scale(.95)}
 /* dock */
 .dock{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(16,19,24,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 body.kb .dock{transform:translateY(110%)}
-.dk-in{position:relative;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
-.dk-ind{position:absolute;top:6px;bottom:6px;inset-inline-start:calc(var(--i,0)*100%/6);width:calc(100%/6);padding:0 3px;transition:inset-inline-start .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
+.dk-in{position:relative;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
+.dk-ind{position:absolute;top:6px;bottom:6px;inset-inline-start:calc(var(--i,0)*100%/5);width:calc(100%/5);padding:0 3px;transition:inset-inline-start .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
 .dk-ind::before{content:"";display:block;height:100%;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .dk-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;color:var(--muted);font-size:10.5px;font-weight:600;min-width:0}
 .dk-b span{white-space:nowrap;transition:color .25s}
@@ -1292,6 +1292,33 @@ input:focus,textarea:focus{box-shadow:none}
 .pb.on3{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 28%,var(--soft));color:var(--ink)}
 .dot.s3{background:color-mix(in srgb,var(--accent) 50%,var(--soft));border-color:var(--accent)}
 .p5 .stat{padding:8px 3px;text-align:center}.p5 .stat b{font-size:19px}.p5 .stat span{font-size:11px}
+
+/* month view fix */
+.hmcal{padding:14px 10px 12px}
+.hmcal .cal{gap:6px;direction:inherit}
+.hmcal .ch{font-size:11px;padding-bottom:4px;white-space:nowrap}
+.cc.hmc{position:relative;width:100%;min-width:0;aspect-ratio:1/1;padding:0;border-radius:13px;display:grid;place-items:center;overflow:hidden;outline:none;background:var(--soft);transition:transform .15s}
+.cc.hmc:active{transform:scale(.93)}
+.cc.hmc .hn{font-size:15px;font-weight:800;line-height:1}
+.cc.hmc small{position:absolute;top:3px;inset-inline-start:0;inset-inline-end:0;text-align:center;font-size:9px;line-height:1;min-height:0;color:var(--muted)}
+.cc.hmc.has{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.cc.hmc.all{background:color-mix(in srgb,var(--good) 24%,var(--surface));border-color:var(--good)}
+.cc.hmc.today{box-shadow:inset 0 0 0 2px var(--ink);outline:none}
+.cc.hmc::before{content:none}
+/* exams sheet */
+.shc{padding:14px 10px}
+.shg{width:100%;border-collapse:separate;border-spacing:4px;min-width:340px}
+.shg th{font-weight:700;font-size:12px;color:var(--muted)}
+.shh{position:relative}
+.shi{width:100%;min-width:64px;padding:9px 8px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;text-align:center}
+.shi.b{font-weight:700}
+.shh .shi{background:color-mix(in srgb,var(--accent) 16%,var(--surface));font-weight:800}
+.shi:focus{outline:2px solid var(--accent);outline-offset:0}
+.shn{width:26px;text-align:center;color:var(--muted);font-size:11px}
+.shx,.shp{width:24px;height:24px;border-radius:8px;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1}
+.shp{background:var(--soft);color:var(--ink);font-weight:800}
+.shh .shx{position:absolute;top:-6px;inset-inline-end:-4px;background:var(--surface);border:1px solid var(--line);width:18px;height:18px;font-size:12px;border-radius:50%}
+.shc .addb{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1320,7 +1347,7 @@ const monthName=d=>parse(d).toLocaleDateString(LOC,{month:'long'});
 const monthsOfYear=y=>[...Array(12)].map((_,m)=>daysBetween(new Date(y,m,1),new Date(y,m+1,0)));
 
 const PR=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['money','الأموال'],['study','الدراسة'],['social','السوشل']];
+const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['study','الدراسة'],['social','السوشل']];
 
 let data={prayers:{},habit:{},notes:{},docs:[],days:{},hnotes:{},hgoal:0,quran:{},hcol:'#4FC48B',hbad:'#F2726C'};
 let ui={tab:'home',period:'day',anchor:today(),modal:null,confirm:null,focus:null,editing:null,anim:false,pop:null};
@@ -1621,6 +1648,9 @@ function fixData(){
   if(!Array.isArray(u.tt)||u.tt.length!==5)u.tt=DEF_TT.map(r=>r.slice());
   if(!Array.isArray(u.slots))u.slots=DEF_SLOTS.slice();
   if(!Array.isArray(u.exams))u.exams=[];
+  if(!u.exd||typeof u.exd!=='object'){const nw=Date.now(),up=u.exams.map(e=>({e,ts:new Date(`${e.date}T${e.time||'08:00'}`).getTime()})).filter(x=>x.ts>nw).sort((a,b)=>a.ts-b.ts)[0];u.exd=up?{name:'الامتحانات',date:up.e.date,time:up.e.time||'08:00'}:null}
+  if(!u.sheet||typeof u.sheet!=='object'||!Array.isArray(u.sheet.cols)||!Array.isArray(u.sheet.rows))u.sheet={cols:['المادة','Test','Exam','%'],rows:MODS.map(m=>[m[0],'','',''])};
+  u.sheet.rows=u.sheet.rows.map(r=>{r=Array.isArray(r)?r.map(String):[];while(r.length<u.sheet.cols.length)r.push('');return r});
   if(!Array.isArray(u.subj))u.subj=MODS.map(m=>({id:uid(),name:m[0],ph:[],items:[]}));
   u.subj.forEach(x=>{if(!Array.isArray(x.ph))x.ph=[];if(!Array.isArray(x.items))x.items=[];x.items=x.items.filter(i=>i&&i.id&&['folder','file','note'].includes(i.t));x.items.forEach(i=>{i.name=String(i.name||'');i.parent=i.parent&&x.items.some(f=>f.id===i.parent&&f.t==='folder')?i.parent:null})});
   if(!u.phord){u.subj.forEach(x=>x.ph.sort((a,b)=>b.ts-a.ts));u.phord=1}
@@ -2233,7 +2263,7 @@ function homeMonth(){
   const{days}=range(),t=today();let T=0,D=0,W=0;
   days.forEach(d=>{const p=dayProg(d);T+=p.t;D+=p.d;if(dayHas(d))W++});
   const sum=`<div class="wsum"><div><b>${D}<small>/${T}</small></b><span>مهام منجزة</span></div><div><b>${W}<small>/${days.length}</small></b><span>أيام فيها كتابة</span></div><div class="wbar"><i style="width:${T?D/T*100:0}%"></i></div></div>`;
-  return sum+`<div class="card">${calendar(days,d=>{const p=dayProg(d),has=dayHas(d),all=p.t&&p.d===p.t;return`<button class="cc mc ${d===t?'today':''} ${has?'has':''} ${all?'all':''}" data-act="openday" data-d="${d}"><span>${+d.slice(8)}</span><small>${p.t?p.d+'/'+p.t:(has?'•':'')}</small></button>`})}<p class="muted mleg"><i class="mdot"></i> كتابة &nbsp; <i class="mdot full"></i> كل المهام منجزة</p></div>`;
+  return sum+`<div class="card hmcal">${calendar(days,d=>{const p=dayProg(d),has=dayHas(d),all=p.t&&p.d===p.t;return`<button class="cc hmc ${d===t?'today':''} ${has?'has':''} ${all?'all':''}" data-act="openday" data-d="${d}"><span class="hn">${+d.slice(8)}</span><small>${p.t?p.d+'/'+p.t:(has?'•':'')}</small></button>`})}<p class="muted mleg"><i class="mdot"></i> كتابة &nbsp; <i class="mdot full"></i> كل المهام منجزة</p></div>`;
 }
 function viewHome(){
   if(ui.period==='year')ui.period='month';
@@ -2978,12 +3008,15 @@ function handle(a,D){
       const cur=($('#tin').value||'').trim(),other=T[d][s];
       T[d][s]=cur;T[ui.td][ui.ts]=other;ui.sd=d;ui.modal=null;save();hVib(15);break}
     case 'tsave':{data.uni.tt[ui.td][ui.ts]=($('#tin').value||'').trim();ui.modal=null;save();break}
-    case 'exnew':ui.modal='exam';ui.eid=null;ui.focus='#exn';break;
-    case 'exedit':ui.modal='exam';ui.eid=D.id;break;
-    case 'exsave':{const n=($('#exn').value||'').trim(),d=$('#exd').value,t=$('#ext').value||'08:00';
-      if(!n||!d){$('#err').textContent='اكتب اسم المادة وحدد التاريخ.';return false}
-      const L=data.uni.exams,e=L.find(x=>x.id===ui.eid);if(e){e.name=n;e.date=d;e.time=t}else L.push({id:uid(),name:n,date:d,time:t});ui.modal=null;save();break}
-    case 'exdel':data.uni.exams=data.uni.exams.filter(x=>x.id!==ui.eid);ui.modal=null;save();break;
+    case 'exnew':case 'exedit':ui.modal='exam';ui.focus='#exn';break;
+    case 'exsave':{const n=($('#exn').value||'').trim()||'الامتحانات',d=$('#exd').value,t=$('#ext').value||'08:00';
+      if(!d){$('#err').textContent='حدد تاريخ بداية الامتحانات.';return false}
+      data.uni.exd={name:n,date:d,time:t};ui.modal=null;save();break}
+    case 'exdel':data.uni.exd=null;ui.modal=null;save();break;
+    case 'shrow':{const S=data.uni.sheet;S.rows.push(S.cols.map(()=> ''));save();break}
+    case 'shrdel':{data.uni.sheet.rows.splice(+D.r,1);save();break}
+    case 'shcol':{const S=data.uni.sheet;S.cols.push('عمود '+(S.cols.length+1));S.rows.forEach(r=>r.push(''));save();break}
+    case 'shcdel':{const S=data.uni.sheet,c=+D.c;if(S.cols.length>1){S.cols.splice(c,1);S.rows.forEach(r=>r.splice(c,1));save()}break}
     case 'abadd':case 'absub':{const A=data.uni.abs,v=(A[D.n]||0)+(a==='abadd'?1:-1);if(v>0)A[D.n]=v;else delete A[D.n];save();hVib(a==='abadd'&&v>=data.uni.lim?[40,60,40]:10);break}
     case 'ablim':{const L=data.uni.lim;data.uni.lim=L>=5?2:L+1;save();break}
     case 'hnote':ui.modal='hnote';ui.hd=D.d;ui.focus='#hnt';break;
@@ -3135,6 +3168,7 @@ document.addEventListener('keydown',e=>{
   if(handle(e.target.dataset.enter,e.target.dataset)!==false)render();
 });
 document.addEventListener('input',e=>{
+  const sh=e.target.dataset&&e.target.dataset.sh;if(sh&&data.uni&&data.uni.sheet){const S=data.uni.sheet;if(sh==='h')S.cols[+e.target.dataset.c]=e.target.value;else if(S.rows[+e.target.dataset.r])S.rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value;save();return}
   if(e.target.classList&&e.target.classList.contains('slcc')){const v=e.target.value,i=+e.target.dataset.i,b=data.sleep.bands[i];if(b&&/^#[0-9a-f]{6}$/i.test(v)){b.c=v;save();const row=e.target.closest('.sbr'),dot=row&&row.querySelector('.sbd');if(dot)dot.style.background=v}}
   if(e.target.id==='hcc'||e.target.id==='hcb'){const v=e.target.value;if(/^#[0-9a-f]{6}$/i.test(v)){if(e.target.id==='hcc')data.hcol=v;else data.hbad=v;applyHabitColor();save()}}
   if(e.target.id==='note'){data.notes[ui.anchor]=e.target.value;save()}
@@ -3238,12 +3272,13 @@ function slotsModal(){
   return`<div class="ov" data-act="ovclose"><div class="sheet" role="dialog" aria-modal="true"><h3>أوقات الحصص</h3><div class="slr slh"><span></span><small>البداية</small><small>النهاية</small></div>${u.st.map((x,i)=>`<div class="slr"><b>الحصة ${i+1}</b><input id="sa${i}" type="time" value="${x.a||''}"><input id="sb${i}" type="time" value="${x.b||''}"></div>`).join('')}<div class="err" id="err"></div><div class="acts"><button class="btn" data-act="slotssave">حفظ</button><button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
 }
 function stEX(){
-  const now=Date.now(),dt=d=>parse(d).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
-  const ex=data.uni.exams.map(e=>({...e,ts:new Date(`${e.date}T${e.time||'08:00'}`).getTime()})).sort((a,b)=>a.ts-b.ts);
-  const nx=ex.find(e=>e.ts>now);
-  const dl=e=>{if(e.ts<now)return'انتهى';const n=Math.round((parse(e.date)-parse(today()))/864e5);return n<=0?'اليوم':n===1?'غداً':'بعد '+n+' يوم'};
-  const hero=nx?`<div class="cd" data-cd="${nx.ts}"><small>الامتحان القادم</small><h3>${esc(nx.name)}</h3><div class="cdb">${['يوم','ساعة','دقيقة','ثانية'].map(l=>`<div><b>00</b><span>${l}</span></div>`).join('')}</div><small>${dt(nx.date)} · ${nx.time||''}</small></div>`:`<div class="cd off"><h3>⏳</h3><small>أضف أول امتحان ليبدأ العد التنازلي</small></div>`;
-  return hero+`<div class="exl">${ex.map((e,k)=>`<button class="ex ${e.ts<now?'past':''}" style="--i:${k}" data-act="exedit" data-id="${e.id}"><div><b>${esc(e.name)}</b><small>${dt(e.date)} · ${esc(e.time||'')}</small></div><em>${dl(e)}</em></button>`).join('')}</div><button class="btn addb" data-act="exnew">+ إضافة امتحان</button>`;
+  const u=data.uni,x=u.exd,sh=u.sheet,now=Date.now();
+  const dt=d=>parse(d).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
+  const ts=x?new Date(`${x.date}T${x.time||'08:00'}`).getTime():0;
+  const hero=x?`<div class="cd" data-cd="${ts}" data-act="exedit"><small>${ts<now?'بدأت الامتحانات':'العد التنازلي'}</small><h3>${esc(x.name||'الامتحانات')}</h3><div class="cdb">${['يوم','ساعة','دقيقة','ثانية'].map(l=>`<div><b>00</b><span>${l}</span></div>`).join('')}</div><small>${dt(x.date)} · ${x.time||''}</small></div>`:`<button class="cd off" data-act="exedit" style="width:100%"><h3>⏳</h3><small>اضغط لتحديد موعد بداية الامتحانات</small></button>`;
+  const head=`<tr><th class="shn">#</th>${sh.cols.map((c,i)=>`<th><div class="shh"><input class="shi" data-sh="h" data-c="${i}" value="${esc(c)}" aria-label="عنوان العمود">${sh.cols.length>1?`<button class="shx" data-act="shcdel" data-c="${i}" aria-label="حذف العمود">×</button>`:''}</div></th>`).join('')}<th class="shn"><button class="shp" data-act="shcol" aria-label="إضافة عمود">+</button></th></tr>`;
+  const body=sh.rows.map((r,ri)=>`<tr><td class="shn">${ri+1}</td>${r.map((v,ci)=>`<td><input class="shi ${ci===0?'b':''}" data-sh="c" data-r="${ri}" data-c="${ci}" value="${esc(v)}" autocomplete="off"></td>`).join('')}<td class="shn"><button class="shx" data-act="shrdel" data-r="${ri}" aria-label="حذف الصف">×</button></td></tr>`).join('');
+  return hero+`<div class="card shc"><div class="hn-h"><b>جدول الدرجات والملاحظات</b></div><div class="wk-scroll"><table class="shg">${head}${body}</table></div><button class="btn addb" data-act="shrow">+ إضافة صف</button></div>`;
 }
 function stAB(){
   const u=data.uni,L=u.lim,tot=MODS.reduce((a,[n])=>a+(u.abs[n]||0),0);
@@ -3256,8 +3291,8 @@ function teditModal(){
   return`<div class="ov" data-act="ovclose"><div class="sheet" role="dialog" aria-modal="true"><h3>${DN[ui.td]} · ${esc(data.uni.slots[ui.ts])}</h3><input id="tin" data-enter="tsave" value="${esc(t)}" placeholder="مثال: TD algo أو TP Poo" autocomplete="off">${t.trim()?`<label class="fl">نقل هذه الحصة إلى (إن كان المكان مشغولاً يتم التبديل بينهما)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="tmd">${DN.map((n,i)=>`<option value="${i}" ${i===ui.td?'selected':''}>${n}</option>`).join('')}</select><select id="tms">${data.uni.slots.map((n,i)=>`<option value="${i}" ${i===ui.ts?'selected':''}>${esc(n)}</option>`).join('')}</select></div><button class="btn ghost" style="width:100%;margin-top:8px" data-act="tmove">↔ نقل / تبديل</button>`:''}<div class="err" id="err"></div><div class="acts"><button class="btn" data-act="tsave">حفظ</button><button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
 }
 function examModal(){
-  const e=data.uni.exams.find(x=>x.id===ui.eid)||{};
-  return`<div class="ov" data-act="ovclose"><div class="sheet" role="dialog" aria-modal="true"><h3>${e.id?'تعديل امتحان':'امتحان جديد'}</h3><input id="exn" value="${esc(e.name||'')}" placeholder="اسم المادة (مثال: Algorithm)" autocomplete="off"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="exd" type="date" value="${e.date||''}"><input id="ext" type="time" value="${e.time||'08:00'}"></div><div class="err" id="err"></div><div class="acts"><button class="btn" data-act="exsave">حفظ</button>${e.id?'<button class="btn ghost" data-act="exdel">حذف</button>':''}<button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
+  const e=data.uni.exd||{};
+  return`<div class="ov" data-act="ovclose"><div class="sheet" role="dialog" aria-modal="true"><h3>موعد الامتحانات</h3><input id="exn" value="${esc(e.name||'الامتحانات')}" placeholder="الاسم (مثال: امتحانات السداسي)" autocomplete="off"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="exd" type="date" value="${e.date||''}"><input id="ext" type="time" value="${e.time||'08:00'}"></div><div class="err" id="err"></div><div class="acts"><button class="btn" data-act="exsave">حفظ</button>${e.date?'<button class="btn ghost" data-act="exdel">حذف</button>':''}<button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
 }
 /* ---------- Eyes: doctor countdown, daily tracker, books library ---------- */
 const BST=[['reading','أقرأه الآن'],['next','سأقرأه'],['done','انتهيت منه']];
