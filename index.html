@@ -2342,7 +2342,7 @@ function subtask(el){
   const c=newAfter(a,{type:'check',f:{ind:Math.min(3,IND(p)+1)}});focusAt(c.querySelector('.bt'));
 }
 const OKC=/^(c|b|z)-(default|red|orange|yellow|green|blue|purple|pink|gray|sm|md|lg|xl)$/;
-const FKEYS=['fb','fi','fu','fs','color','bg','size','align','ind','col'],LISTS=['check','bullet','number'];
+const FKEYS=['fb','fi','fu','fs','color','bg','size','align','ind','col','tm'],LISTS=['check','bullet','number'];
 const PAL={red:'#F2726C',orange:'#F59A4A',yellow:'#F5C84A',green:'#4FC48B',blue:'#5B9CF5',purple:'#A98BF2',pink:'#EE7FB6',gray:'#8B94A5'};
 (function(){let c='';for(const[k,v]of Object.entries(PAL))c+=`.blk[data-color=${k}] .bt,.bt .c-${k}{color:${v}}.blk[data-bg=${k}] .bt,.bt .b-${k}{background:color-mix(in srgb,${v} 26%,transparent)}`;const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)})();
 const getF=el=>{const f={};FKEYS.forEach(k=>{const v=el.dataset[k];if(v&&v!=='0')f[k]=v});return f};
@@ -2376,9 +2376,10 @@ function blockEl(b){
   d.dataset.id=b.id||uid();d.dataset.type=b.type;d.dataset.done=b.done?'1':'0';
   Object.entries(b.f||{}).forEach(([k,v])=>{if(FKEYS.includes(k))d.dataset[k]=String(v)});
   if(b.type==='divider'){d.innerHTML='<hr>';d.contentEditable='false';return d}
-  d.innerHTML=`<button type="button" class="tgl" tabindex="-1" contenteditable="false" aria-label="طي / فتح">${si('chev',16)}</button>`+(b.type==='check'?'<button type="button" class="cbx" aria-label="تبديل" contenteditable="false"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>':'')+(b.type==='check'?'<div class="bw"><div class="bt" dir="auto"></div><div class="bn" contenteditable="true" dir="auto" data-ph="لماذا لم تنفّذها؟ اكتب السبب هنا…"></div></div>':'<div class="bt" dir="auto"></div>');
+  d.innerHTML=`<button type="button" class="tgl" tabindex="-1" contenteditable="false" aria-label="طي / فتح">${si('chev',16)}</button>`+(b.type==='check'?'<button type="button" class="cbx" aria-label="تبديل" contenteditable="false"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>':'')+(b.type==='check'?'<div class="bw"><div class="bt" dir="auto"></div><div class="bn" contenteditable="true" dir="auto" data-ph="لماذا لم تنفّذها؟ اكتب السبب هنا…"></div></div><button type="button" class="tkb" contenteditable="false" aria-label="وقت المهمة"></button>':'<div class="bt" dir="auto"></div>');
   const bt=d.querySelector('.bt');bt.dataset.ph=PH[b.type]||'';bt.innerHTML=sanitize(b.html);
   const bn=d.querySelector('.bn');if(bn)bn.innerHTML=sanitize(b.note);fixDir(d);
+  if(typeof tkPaint==='function')tkPaint(d);
   return d;
 }
 function focusAt(bt,end=true){
@@ -2864,7 +2865,7 @@ function render(){
   const V={acc:viewAcc,home:viewHome,prayers:viewPrayers,habit:viewHabit,study:viewStudy,social:viewSocial,money:viewMoney};
   const anim=ui.anim;ui.anim=false;
   const title=ui.tab==='home'?'':ui.tab==='acc'?'<h1 class="ptitle">المحاسبة السنوية</h1>':`<h1 class="ptitle">${TABS.find(t=>t[0]===ui.tab)[1]}</h1>`;
-  $('#app').innerHTML=`<div class="page ${anim?'enter':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${V[ui.tab]()}</div>`;
+  $('#app').innerHTML=`<div class="page ${anim?'enter':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${typeof tkBanner==='function'?tkBanner():''}${V[ui.tab]()}</div>`;
   updateNav();
   if(ui.tab==='home')mountHome();
   if(ui.tab==='habit'){if(ui.hb==='sl')mountSleep();else if(ui.hb==='ey')mountStudy();else mountHabit()}
@@ -4446,6 +4447,182 @@ load().then(netIngest).then(render).then(syInit).then(lkBoot).then(()=>soFetchAl
   window.addEventListener('orientationchange',()=>{base=0;setTimeout(()=>{base=vv.height;check()},400)});
   document.addEventListener('focusout',()=>setTimeout(()=>{if(open&&!editable(document.activeElement))set(false)},80));
   base=vv.height;
+})();
+</script>
+
+<style>
+/* ===== task time reminders ===== */
+.tkb{flex:none;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:99px;padding:3px 9px;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;cursor:pointer;opacity:.75}
+.tkb:not([data-s]){padding:3px 7px}
+.tkb[data-s]{opacity:1}
+.tkb[data-s=ok]{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:color-mix(in srgb,var(--good) 12%,transparent)}
+.tkb[data-s=soon]{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.tkb[data-s=hot]{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);animation:tkp 1.2s ease-in-out infinite}
+.tkb[data-s=late]{color:#fff;background:var(--bad);border-color:var(--bad)}
+.tkb[data-s=done]{opacity:.5}
+@keyframes tkp{50%{transform:scale(1.06)}}
+.tkbar{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.tkbar:empty{display:none}
+.tkr{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font:inherit}
+.tkr b{font-size:15px;direction:ltr}
+.tkr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tkr em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--good)}
+.tkr.soon{border-color:var(--warn)}.tkr.soon em{color:var(--warn)}
+.tkr.hot{border-color:var(--bad)}.tkr.hot em{color:var(--bad)}
+.tkr.late{background:color-mix(in srgb,var(--bad) 14%,var(--surface));border-color:var(--bad)}.tkr.late em{color:var(--bad)}
+.tkperm{align-self:flex-start;border:0;background:none;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;padding:2px 4px}
+.tks{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.tkc{width:100%;max-width:480px;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.tkc h3{margin:0}
+.tkc input{font:inherit;font-size:22px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-align:center;direction:ltr}
+.tkc small{color:var(--muted);font-size:12.5px}
+.tka{display:flex;gap:8px}.tka .btn{flex:1}
+</style>
+
+<script>
+(function(){
+const AR='٠١٢٣٤٥٦٧٨٩',p2=n=>String(n).padStart(2,'0');
+/* ---- read a time out of the task text: 17:30 / 5:30 م / الساعة 5 مساء ---- */
+function tkParse(t){
+  t=String(t||'').replace(/[٠-٩]/g,c=>AR.indexOf(c));
+  const PM=/^(pm|م|مساء|مساءً|مساءا|عصرا|عصراً|ليلا|ليلاً)$/i,AM=/^(am|ص|صباحا|صباحاً)$/i,NO=/^(ظهرا|ظهراً)$/i;
+  let h,m,s='';
+  let r=t.match(/(?:^|[^\d:])([01]?\d|2[0-3]):([0-5]\d)\s*(am|pm|ص|م|صباحا|صباحاً|مساء|مساءً|مساءا|عصرا|عصراً|ليلا|ليلاً|ظهرا|ظهراً)?(?![\p{L}\d])/iu);
+  if(r){h=+r[1];m=+r[2];s=r[3]||''}
+  else{
+    r=t.match(/الساعة\s*(\d{1,2})(?:[:.]([0-5]\d))?\s*(am|pm|ص|م|صباحا|صباحاً|مساء|مساءً|مساءا|عصرا|عصراً|ليلا|ليلاً|ظهرا|ظهراً)?/iu)
+     ||t.match(/(?:^|[^\d])(\d{1,2})\s*()(مساء|مساءً|مساءا|صباحا|صباحاً|عصرا|ظهرا|pm|am)(?![\p{L}])/iu);
+    if(!r)return null;h=+r[1];m=+(r[2]||0);s=r[3]||'';
+    if(h>23)return null;
+    if(!s&&h>=1&&h<=11){const n=new Date();if(h*60+m<n.getHours()*60+n.getMinutes())s='pm'}
+  }
+  if(PM.test(s)&&h<12)h+=12;else if(AM.test(s)&&h===12)h=0;else if(NO.test(s)&&h<11)h+=12;
+  return p2(h)+':'+p2(m);
+}
+function tkOf(tm,text){return tm==='off'?null:(tm||tkParse(text))}
+function dur(ms){
+  const m=Math.max(0,Math.ceil(ms/60000));
+  if(m<1)return 'الآن';
+  if(m<60)return m+' د';
+  const h=Math.floor(m/60),r=m%60;
+  if(h<24)return h+' س'+(r?' و'+r+' د':'');
+  return Math.floor(h/24)+' يوم';
+}
+function info(ts,now){
+  const d=ts-now;
+  if(d<=-60000)return{c:'late',t:'فات منذ '+dur(-d)};
+  if(d<=60000)return{c:'hot',t:'الآن!'};
+  if(d<=15*60000)return{c:'hot',t:'بعد '+dur(d)};
+  if(d<=60*60000)return{c:'soon',t:'بعد '+dur(d)};
+  return{c:'ok',t:'بعد '+dur(d)};
+}
+/* ---- every unfinished timed task around today ---- */
+function tkList(){
+  const now=Date.now(),out=[];
+  for(let k=-1;k<=2;k++){
+    const d=fmt(new Date(now+k*864e5)),doc=data.days&&data.days[d];
+    if(!doc||!doc.blocks)continue;
+    for(const b of doc.blocks){
+      if(b.type!=='check'||b.done)continue;
+      const t=stripHtml(b.html),tm=tkOf(b.f&&b.f.tm,t);if(!tm)continue;
+      const ts=new Date(d+'T'+tm).getTime();
+      if(isNaN(ts)||ts<now-6*36e5||ts>now+48*36e5)continue;
+      out.push({id:b.id,d,tm,ts,t:t||'مهمة'});
+    }
+  }
+  return out.sort((a,b)=>a.ts-b.ts);
+}
+/* ---- badge on each task row ---- */
+function dayOfBlock(id){
+  for(let k=-30;k<=30;k++){const d=fmt(new Date(Date.now()+k*864e5)),doc=data.days&&data.days[d];if(doc&&doc.blocks&&doc.blocks.some(b=>b.id===id))return d}
+  return today();
+}
+window.tkPaint=function(el){
+  const b=el.querySelector('.tkb');if(!b)return;
+  const bt=el.querySelector('.bt'),tm=tkOf(el.dataset.tm,bt?bt.textContent:'');
+  if(!tm){b.textContent='⏰';b.removeAttribute('data-s');b.title='أضف وقتًا';return}
+  if(el.dataset.done==='1'){b.textContent=tm;b.dataset.s='done';return}
+  const d=el._tkd||(el._tkd=dayOfBlock(el.dataset.id)),i=info(new Date(d+'T'+tm).getTime(),Date.now());
+  b.textContent=tm+' · '+i.t;b.dataset.s=i.c;
+};
+/* ---- banner ---- */
+function barHtml(){
+  const L=tkList().slice(0,3),now=Date.now();if(!L.length)return'';
+  let h=L.map(x=>{const i=info(x.ts,now);return`<button class="tkr ${i.c}" data-act="openday" data-d="${x.d}"><b>${x.tm}</b><span>${esc(x.t)}</span><em>${i.t}</em></button>`}).join('');
+  if('Notification' in window&&Notification.permission==='default')h+='<button class="tkperm">🔔 فعّل التنبيهات لتصلك حتى لو التطبيق مغلق</button>';
+  return h;
+}
+window.tkBanner=()=>`<div id="tkbar" class="tkbar">${barHtml()}</div>`;
+/* ---- alerts ---- */
+const FK='tk-fired',SK='tk-sched';
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify(v))}catch(e){return{}}};
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+async function sysNote(title,body,tag){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg)return reg.showNotification(title,{body,tag,renotify:true,vibrate:[200,100,200]});
+    new Notification(title,{body,tag})}catch(e){}
+}
+function fire(x,lead){
+  const body=lead?'بعد '+lead+' دقيقة':'حان وقتها الآن';
+  try{hToast('⏰ '+x.t+' — '+body)}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+  beep();sysNote('⏰ '+x.t,body,x.id+':'+lead);
+}
+async function schedule(L){ /* background delivery where the browser supports timed notifications */
+  if(!('Notification' in window)||Notification.permission!=='granted'||!('TimestampTrigger' in window))return;
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;
+    const S=ls(SK),live={};
+    for(const x of L)for(const lead of [15,0]){
+      const at=x.ts-lead*60000,tag=x.id+':'+lead;if(at<=Date.now())continue;
+      live[tag]=at;if(S[tag]===at)continue;
+      await reg.showNotification('⏰ '+x.t,{body:lead?'بعد '+lead+' دقيقة':'حان وقتها الآن',tag,showTrigger:new TimestampTrigger(at)});
+    }
+    for(const tag in S)if(!(tag in live)){const ns=await reg.getNotifications({tag,includeTriggered:true});ns.forEach(n=>{if(n.showTrigger)n.close()})}
+    ls(SK,live);
+  }catch(e){}
+}
+function tick(){
+  if(typeof data==='undefined'||!data)return;
+  document.querySelectorAll('.blk[data-type=check]').forEach(tkPaint);
+  const bar=document.getElementById('tkbar');if(bar)bar.innerHTML=barHtml();
+  const L=tkList(),now=Date.now(),F=ls(FK);let ch=false;
+  for(const x of L)for(const lead of [15,0]){
+    const at=x.ts-lead*60000,key=x.id+':'+lead+':'+x.ts;
+    if(now>=at&&now<at+5*60000&&!F[key]){F[key]=1;ch=true;fire(x,lead)}
+  }
+  if(ch){for(const k in F){if(+k.split(':')[2]<now-864e5)delete F[k]}ls(FK,F)}
+  schedule(L);
+}
+/* ---- time sheet ---- */
+function sheet(blk){
+  document.querySelector('.tks')?.remove();
+  const bt=blk.querySelector('.bt'),cur=tkOf(blk.dataset.tm,bt?bt.textContent:'')||'';
+  const o=document.createElement('div');o.className='tks';
+  o.innerHTML=`<div class="tkc"><h3>⏰ وقت المهمة</h3><input type="time" value="${cur}"><small>يمكنك أيضًا كتابة الوقت داخل النص مثل 17:30 أو «الساعة 5 مساءً» وسيلتقطه التطبيق.</small><div class="tka"><button class="btn" data-k="ok">حفظ</button><button class="btn ghost" data-k="rm">إزالة</button></div></div>`;
+  document.body.appendChild(o);
+  o.addEventListener('click',e=>{
+    const k=e.target.closest('[data-k]')?.dataset.k;
+    if(e.target===o||k){
+      if(k==='ok'){const v=o.querySelector('input').value;if(v)blk.dataset.tm=v;else delete blk.dataset.tm}
+      if(k==='rm'){if(tkParse(bt?bt.textContent:''))blk.dataset.tm='off';else delete blk.dataset.tm}
+      o.remove();
+      if(k){try{collect()}catch(err){}tick()}
+    }
+  });
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.tkb');
+  if(b){e.preventDefault();e.stopPropagation();const blk=b.closest('.blk');if(blk)sheet(blk);return}
+  if(e.target.closest&&e.target.closest('.tkperm')){
+    e.preventDefault();e.stopPropagation();
+    Notification.requestPermission().then(()=>tick());
+  }
+},true);
+let tmr;document.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(tick,500)},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});
+setInterval(tick,15000);setTimeout(tick,1500);
 })();
 </script>
 </body>
