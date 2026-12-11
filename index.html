@@ -3271,8 +3271,8 @@ const MODS=[['Algorithm',4],['Architecture',3],['POO',4],['M.N',0],['Proba',2],[
 const stType=t=>{t=(t||'').trim();if(!t||t==='/')return'';return/^TD\b/i.test(t)?'td':/^TP\b/i.test(t)?'tp':'cr'};
 const stTag={td:'TD',tp:'TP',cr:'محاضرة'};
 function viewStudy(){
-  const tab=ui.st||'tt';
-  return`<div class="study"><div class="seg">${[['tt','الجدول'],['sj','الدروس'],['ex','الامتحانات'],['ab','الغيابات'],['s3','S3'],['s4','S4']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='sj'?stSJ():tab==='ex'?stEX():tab==='s3'||tab==='s4'?viewSem(tab):stAB()}</div>`;
+  const tab=['tt','ex','s3','s4'].includes(ui.st)?ui.st:'tt';
+  return`<div class="study"><div class="seg">${[['tt','الجدول'],['ex','الامتحانات'],['s3','S3'],['s4','S4']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='ex'?stEX():viewSem(tab)}</div>`;
 }
 function stTT(){
   const u=data.uni,td=new Date().getDay(),sd=ui.sd??(td<5?td:0);
