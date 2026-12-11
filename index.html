@@ -373,6 +373,9 @@ button.chip:active{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){.hm i,.flame,.chip i,.ms1 .cal,.ms-1 .cal{animation:none!important}}
 
 /* ===== study hub ===== */
+.study>.seg{overflow-x:auto;scrollbar-width:none}
+.study>.seg::-webkit-scrollbar{display:none}
+.study>.seg button{flex:1 0 auto;padding:8px 12px;white-space:nowrap}
 .study{--st:#19c3a0;--td:#5aa9ff;--tp:#b58cff}
 .study .seg .on{background:color-mix(in srgb,var(--st) 20%,var(--surface));color:var(--st)}
 @keyframes stIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
@@ -1625,6 +1628,8 @@ function fixData(){
   Object.keys(dh).forEach(k=>{if(typeof so.h[k]!=='string')so.h[k]=dh[k]});
   so.vgoal=Math.round(+so.vgoal)>0?Math.round(+so.vgoal):100;so.wg=+so.wg||3;so.last=+so.last||0;
   if(!data.days||typeof data.days!=='object')data.days={};
+  if(!data.sem||typeof data.sem!=='object'||Array.isArray(data.sem))data.sem={};
+  ['s3','s4'].forEach(k=>{if(!data.sem[k]||typeof data.sem[k]!=='object'||Array.isArray(data.sem[k]))data.sem[k]={};if(!data.sem[k].days||typeof data.sem[k].days!=='object'||Array.isArray(data.sem[k].days))data.sem[k].days={}});
   if(!data.hnotes||typeof data.hnotes!=='object'||Array.isArray(data.hnotes))data.hnotes={};
   data.hgoal=+data.hgoal||0;
   if(!data.fin||typeof data.fin!=='object'||Array.isArray(data.fin))data.fin={};
@@ -2246,15 +2251,17 @@ const tbRows=()=>{const o=tbOrder()||tbAll(),hid=tbHid();
 function tbModal(){return`<div class="ov" data-act="ovclose"><div class="sheet tbs" role="dialog" aria-modal="true"><h3>ترتيب الأدوات</h3><p class="muted" style="font-size:13px;margin:4px 0 10px">الأعلى = أول الشريط. ↑ للتقديم و↓ للتأخير، ويمكنك إخفاء ما لا تستعمله.</p><div class="tbl">${tbRows()}</div><div class="acts"><button class="btn" data-act="close">تم</button><button class="btn ghost" data-act="tbrs">الترتيب الافتراضي</button></div></div></div>`}
 const tbRefresh=()=>{const el=document.querySelector('.tbl');if(el)el.innerHTML=tbRows()};
 const HK=['day','week','month'];
-const dayLines=d=>{const doc=data.days[d];return doc?doc.blocks.filter(b=>b.type!=='divider').map(b=>({t:stripHtml(b.html),c:b.type==='check',x:b.done,n:b.type==='check'?stripHtml(b.note):'',h:/^h\d$/.test(b.type),i:b.type==='bullet'||b.type==='number'})).filter(l=>l.t):[]};
-const dayHas=d=>{const doc=data.days[d];return !!doc&&(!!(doc.title||'').trim()||dayLines(d).length>0)};
+const semKey=()=>ui.tab==='study'&&(ui.st==='s3'||ui.st==='s4')?ui.st:null;
+const DD=()=>{const k=semKey();return k&&data.sem&&data.sem[k]?data.sem[k].days:data.days};
+const dayLines=d=>{const doc=DD()[d];return doc?doc.blocks.filter(b=>b.type!=='divider').map(b=>({t:stripHtml(b.html),c:b.type==='check',x:b.done,n:b.type==='check'?stripHtml(b.note):'',h:/^h\d$/.test(b.type),i:b.type==='bullet'||b.type==='number'})).filter(l=>l.t):[]};
+const dayHas=d=>{const doc=DD()[d];return !!doc&&(!!(doc.title||'').trim()||dayLines(d).length>0)};
 const dayProg=d=>{const L=dayLines(d).filter(l=>l.c);return{t:L.length,d:L.filter(l=>l.x).length}};
 function homeWeek(){
   const{days}=range(),t=today();
   let T=0,D=0,W=0;days.forEach(d=>{const p=dayProg(d);T+=p.t;D+=p.d;if(dayHas(d))W++});
   const head=`<div class="wsum"><div><b>${D}<small>/${T}</small></b><span>مهام منجزة</span></div><div><b>${W}<small>/7</small></b><span>أيام فيها كتابة</span></div><div class="wbar"><i style="width:${T?D/T*100:0}%"></i></div></div>`;
   return head+days.map(d=>{
-    const L=dayLines(d),dt=parse(d),doc=data.days[d],p=dayProg(d),ttl=doc&&(doc.title||'').trim();
+    const L=dayLines(d),dt=parse(d),doc=DD()[d],p=dayProg(d),ttl=doc&&(doc.title||'').trim();
     const rows=L.slice(0,9).map(l=>l.c?`<div class="wl ck ${l.x?'dn':''}"><i class="wk">${l.x?'✓':''}</i><span>${esc(l.t)}${l.n?`<small class="wn">${esc(l.n)}</small>`:''}</span></div>`:l.h?`<div class="wl hd"><span>${esc(l.t)}</span></div>`:`<div class="wl"><i class="bl"></i><span>${esc(l.t)}</span></div>`).join('');
     return`<button class="wd ${d===t?'today':''} ${d>t?'fut':''}" data-act="openday" data-d="${d}"><div class="wd-h"><span class="wd-n"><b>${+d.slice(8)}</b><small>${dt.toLocaleDateString(LOC,{weekday:'long'})}</small></span><span class="wd-t">${ttl?esc(ttl):(d===t?'اليوم':'')}</span>${p.t?`<span class="wd-c ${p.d===p.t?'ok':''}">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="wd-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}${L.length?`<div class="wd-b">${rows}${L.length>9?`<div class="wl more">+${L.length-9} أخرى</div>`:''}</div>`:'<div class="wd-e">فارغ — اضغط للكتابة</div>'}</button>`;
   }).join('');
@@ -2276,6 +2283,36 @@ ${lt?`<input class="ed-title day-title" value="${esc(doc.title)}" autocomplete="
 <div class="ed-blocks"></div>
 <div class="ed-tail"></div>
 <div class="slash" hidden></div></div>`;
+}
+const SEMN={s3:'S3',s4:'S4'};
+const semTemplate=()=>[
+  {id:uid(),type:'h2',html:'ماذا أدرس اليوم؟',done:false},
+  {id:uid(),type:'check',html:'',done:false},
+  {id:uid(),type:'h2',html:'الحصص والدروس (Cours / TD / TP)',done:false},
+  {id:uid(),type:'text',html:'',done:false},
+  {id:uid(),type:'h2',html:'واجبات وتمارين',done:false},
+  {id:uid(),type:'check',html:'',done:false},
+  {id:uid(),type:'h2',html:'مراجعة وأسئلة أحتاج أفهمها',done:false},
+  {id:uid(),type:'text',html:'',done:false},
+  {id:uid(),type:'h2',html:'ملاحظات',done:false},
+  {id:uid(),type:'text',html:'',done:false}
+];
+function viewSem(k){
+  if(ui.period==='year')ui.period='month';
+  const head=`<div class="hn-h" style="margin-top:12px"><b>${SEMN[k]} · Informatique</b></div>`;
+  if(ui.period==='week')return`<div class="semv">${head}${periodBar(HK)}${homeWeek()}</div>`;
+  if(ui.period==='month')return`<div class="semv">${head}${periodBar(HK)}${homeMonth()}</div>`;
+  const d=ui.anchor,doc=data.sem[k].days[d],lt=doc&&(doc.title||'').trim();
+  return`<div class="semv">${head}${periodBar(HK)}<div class="edroot day" data-date="${d}" data-sem="${k}">${toolsBar()}
+${lt?`<input class="ed-title day-title" value="${esc(doc.title)}" autocomplete="off" aria-label="عنوان اليوم">`:''}
+<div class="ed-blocks"></div>
+<div class="ed-tail"></div>
+<div class="slash" hidden></div></div></div>`;
+}
+function mountSem(){
+  const root=document.querySelector('.edroot.day[data-sem]');if(!root)return;
+  const k=root.dataset.sem,d=root.dataset.date,S=data.sem[k].days;
+  mountEditor(root,()=>S[d]||{title:'',blocks:semTemplate()},()=>S[d]||(S[d]={title:'',blocks:[],updated:0}));
 }
 function legacyBlank(doc){
   if(!doc||(doc.title||'').trim())return false;
@@ -2872,7 +2909,7 @@ function render(){
   if(ui.tab==='prayers')mountPrayers();
   if(ui.tab==='acc')mountAcc();
   if(ui.tab==='social')mountSocial();
-  if(ui.tab==='study')mountStudy();
+  if(ui.tab==='study'){mountStudy();if(semKey()&&ui.period==='day')mountSem()}
   if(ui.tab==='social')mountVid();
   stickyFix();
   $('#modal').innerHTML=ui.modal?modalHtml():'';
@@ -3235,7 +3272,7 @@ const stType=t=>{t=(t||'').trim();if(!t||t==='/')return'';return/^TD\b/i.test(t)
 const stTag={td:'TD',tp:'TP',cr:'محاضرة'};
 function viewStudy(){
   const tab=ui.st||'tt';
-  return`<div class="study"><div class="seg">${[['tt','الجدول'],['sj','الدروس'],['ex','الامتحانات'],['ab','الغيابات']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='sj'?stSJ():tab==='ex'?stEX():stAB()}</div>`;
+  return`<div class="study"><div class="seg">${[['tt','الجدول'],['sj','الدروس'],['ex','الامتحانات'],['ab','الغيابات'],['s3','S3'],['s4','S4']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='sj'?stSJ():tab==='ex'?stEX():tab==='s3'||tab==='s4'?viewSem(tab):stAB()}</div>`;
 }
 function stTT(){
   const u=data.uni,td=new Date().getDay(),sd=ui.sd??(td<5?td:0);
