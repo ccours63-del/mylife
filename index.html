@@ -2285,18 +2285,7 @@ ${lt?`<input class="ed-title day-title" value="${esc(doc.title)}" autocomplete="
 <div class="slash" hidden></div></div>`;
 }
 const SEMN={s3:'S3',s4:'S4'};
-const semTemplate=()=>[
-  {id:uid(),type:'h2',html:'ماذا أدرس اليوم؟',done:false},
-  {id:uid(),type:'check',html:'',done:false},
-  {id:uid(),type:'h2',html:'الحصص والدروس (Cours / TD / TP)',done:false},
-  {id:uid(),type:'text',html:'',done:false},
-  {id:uid(),type:'h2',html:'واجبات وتمارين',done:false},
-  {id:uid(),type:'check',html:'',done:false},
-  {id:uid(),type:'h2',html:'مراجعة وأسئلة أحتاج أفهمها',done:false},
-  {id:uid(),type:'text',html:'',done:false},
-  {id:uid(),type:'h2',html:'ملاحظات',done:false},
-  {id:uid(),type:'text',html:'',done:false}
-];
+const semTemplate=()=>[{id:uid(),type:'text',html:'',done:false}];
 function viewSem(k){
   if(ui.period==='year')ui.period='month';
   const head=`<div class="hn-h" style="margin-top:12px"><b>${SEMN[k]} · Informatique</b></div>`;
@@ -2413,7 +2402,7 @@ function blockEl(b){
   d.dataset.id=b.id||uid();d.dataset.type=b.type;d.dataset.done=b.done?'1':'0';
   Object.entries(b.f||{}).forEach(([k,v])=>{if(FKEYS.includes(k))d.dataset[k]=String(v)});
   if(b.type==='divider'){d.innerHTML='<hr>';d.contentEditable='false';return d}
-  d.innerHTML=`<button type="button" class="tgl" tabindex="-1" contenteditable="false" aria-label="طي / فتح">${si('chev',16)}</button>`+(b.type==='check'?'<button type="button" class="cbx" aria-label="تبديل" contenteditable="false"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>':'')+(b.type==='check'?'<div class="bw"><div class="bt" dir="auto"></div><div class="bn" contenteditable="true" dir="auto" data-ph="لماذا لم تنفّذها؟ اكتب السبب هنا…"></div></div><button type="button" class="tkb" contenteditable="false" aria-label="وقت المهمة"></button>':'<div class="bt" dir="auto"></div>');
+  d.innerHTML=`<button type="button" class="tgl" tabindex="-1" contenteditable="false" aria-label="طي / فتح">${si('chev',16)}</button>`+(b.type==='check'?'<button type="button" class="cbx" aria-label="تبديل" contenteditable="false"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button>':'')+(b.type==='check'?'<div class="bw"><div class="bt" dir="auto"></div><div class="bn" contenteditable="true" dir="auto" data-ph=""></div></div><button type="button" class="tkb" contenteditable="false" aria-label="وقت المهمة"></button>':'<div class="bt" dir="auto"></div>');
   const bt=d.querySelector('.bt');bt.dataset.ph=PH[b.type]||'';bt.innerHTML=sanitize(b.html);
   const bn=d.querySelector('.bn');if(bn)bn.innerHTML=sanitize(b.note);fixDir(d);
   if(typeof tkPaint==='function')tkPaint(d);
