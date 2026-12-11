@@ -1326,14 +1326,15 @@ input:focus,textarea:focus{box-shadow:none}
 /* ===== desktop version ===== */
 .vmode .i-ph{display:none}
 .wdgrid{display:contents}
-.pcside{display:none}
 @media (max-width:899px){.vmode{display:none}}
 @media (min-width:900px){
-body.pc{--sbw:240px}
+body.pc{--sbw:236px}
 body.pc .vmode .i-pc{display:none}body.pc .vmode .i-ph{display:block}
 body.pc .topbar{margin-inline-start:var(--sbw)}
-body.pc .tb-in{max-width:none;padding-inline:32px}
-body.pc .dock{left:auto;right:auto;inset-inline-start:0;inset-inline-end:auto;top:0;bottom:0;width:var(--sbw);border-top:0;border-inline-end:1px solid var(--line);padding:22px 12px 16px;overflow-y:auto;box-shadow:none}
+body.pc .tb-in{max-width:none;padding-inline:32px;justify-content:flex-end}
+body.pc .tb-in .brand{display:none}
+body.pc .dock{left:auto;right:auto;inset-inline-start:0;inset-inline-end:auto;top:0;bottom:0;width:var(--sbw);border-top:0;border-inline-end:1px solid var(--line);padding:22px 14px 16px;overflow-y:auto;box-shadow:none}
+body.pc .dock::before{content:"My Life";display:block;font-weight:800;font-size:23px;color:var(--accent);padding:2px 14px 22px;letter-spacing:.3px}
 body.pc .dk-in{max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:0}
 body.pc .dk-ind{display:none}
 body.pc .dk-b{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 16px;border-radius:12px;font-size:15px}
@@ -1342,19 +1343,105 @@ body.pc .dk-b.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 body.pc .dk-b.on svg{transform:none;animation:none}
 body.pc #app{max-width:none;margin:0;margin-inline-start:var(--sbw);padding:0 32px 60px}
 body.pc .page{max-width:980px;margin:0 auto}
-body.pc .page.pgw{max-width:1400px}
+body.pc .page.pgw{max-width:1560px}
 body.pc .ov{align-items:center}
 body.pc .sheet{max-width:640px;border-radius:20px;padding-bottom:18px}
-body.pc .pcday{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
-body.pc .pcmain{min-width:0}
-body.pc .pcmain .edroot .bt{font-size:16.5px}
-body.pc .pcside{display:block;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;padding-bottom:20px;scrollbar-width:thin}
-body.pc .pch{margin:14px 2px 8px;font-size:13px;color:var(--muted);font-weight:700}
-body.pc .page.pgw>.wsum{margin-top:12px}
-body.pc .page.pgw .wdgrid,body.pc .semv .wdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
-body.pc .page.pgw .pcside .wdgrid,body.pc .semv .pcside .wdgrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:0}
-body.pc .wdgrid .wd{margin:0;min-height:170px;width:100%}
-body.pc .hmc{min-height:88px}
+
+/* planner */
+body.pc .pz{display:flex;flex-direction:column;gap:20px;padding-top:14px}
+body.pc .pz-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body.pc .pz-nav{display:flex;align-items:center;gap:6px}
+body.pc .pz-nb{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:22px;line-height:1;color:var(--ink)}
+body.pc .pz-nb:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .pz-ttl{font-size:26px;font-weight:800;min-width:210px;text-align:center}
+body.pc .pz-today{padding:9px 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-weight:700;color:var(--ink)}
+body.pc .pz-today:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .pz-seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+body.pc .pz-seg button{padding:7px 18px;border-radius:9px;font-weight:700;color:var(--muted)}
+body.pc .pz-seg .on{background:var(--accent);color:var(--accent-ink)}
+body.pc .pz-stats{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}
+body.pc .pz-chip{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:112px;padding:8px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+body.pc .pz-chip b{font-size:21px;font-weight:800;line-height:1.15}
+body.pc .pz-chip b small{font-size:13px;color:var(--muted);font-weight:600}
+body.pc .pz-chip span{font-size:12px;color:var(--muted)}
+body.pc .pz-chip.warn b{color:var(--bad)}
+body.pc .pz-chip.pc{min-width:130px}
+body.pc .pz-pbar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:4px}
+body.pc .pz-pbar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+
+body.pc .pz-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,29vw,470px);gap:22px;align-items:start}
+body.pc .plg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;direction:ltr}
+body.pc .plgh{text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;padding:2px 0 4px}
+body.pc .plc{direction:rtl;display:flex;flex-direction:column;gap:7px;min-height:136px;padding:10px 11px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:start;transition:border-color .15s,transform .15s,background .15s;overflow:hidden}
+body.pc .plc:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-1px)}
+body.pc .plc.fut:not(.has){opacity:.78}
+body.pc .plc.today .plc-h b{background:var(--accent);color:var(--accent-ink)}
+body.pc .plc.sel{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+body.pc .plc.all{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+body.pc .plc.late::after{content:"";position:absolute}
+body.pc .plc-h{display:flex;align-items:center;gap:8px}
+body.pc .plc-h b{min-width:28px;height:28px;padding:0 6px;border-radius:9px;display:inline-grid;place-items:center;font-size:15px;font-weight:800;background:var(--soft)}
+body.pc .plc-h small{color:var(--muted);font-size:12.5px;font-weight:600}
+body.pc .plc-c{margin-inline-start:auto;font-size:11.5px;font-weight:700;color:var(--muted)}
+body.pc .plc.all .plc-c{color:var(--good)}
+body.pc .plc.late .plc-c{color:var(--bad)}
+body.pc .plc-pb{height:4px;border-radius:4px;background:var(--soft);overflow:hidden}
+body.pc .plc-pb i{display:block;height:100%;background:var(--accent);border-radius:4px}
+body.pc .plc.all .plc-pb i{background:var(--good)}
+body.pc .plc-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+body.pc .pll{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;color:var(--muted);min-width:0}
+body.pc .pll span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;overflow-wrap:anywhere}
+body.pc .pll{align-items:flex-start}
+body.pc .pll .plk{margin-top:2px}
+body.pc .pll .pld{margin-top:6px}
+body.pc .pll.hd{color:var(--ink);font-weight:700}
+body.pc .pll.more{color:var(--accent);font-size:11.5px}
+body.pc .plk{flex:none;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--muted);display:inline-grid;place-items:center;font-size:9px;font-style:normal;line-height:1;color:var(--accent-ink)}
+body.pc .pll.dn .plk{background:var(--good);border-color:var(--good)}
+body.pc .pll.dn span{text-decoration:line-through;opacity:.6}
+body.pc .pld{flex:none;width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.7}
+body.pc .plg.wide .plgh{display:none}
+body.pc .plg.wide .plc{min-height:420px}
+body.pc .plg.wide .pll{font-size:13px}
+
+body.pc .pz-panel{position:sticky;top:70px;max-height:calc(100vh - 92px);overflow-y:auto;padding:16px 18px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);scrollbar-width:thin}
+body.pc .pz-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+body.pc .pz-ph b{display:block;font-size:19px;font-weight:800}
+body.pc .pz-ph small{color:var(--muted);font-size:13px}
+body.pc .pz-pn{display:flex;gap:6px}
+body.pc .pz-pn button{width:34px;height:34px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:19px;line-height:1;color:var(--ink)}
+body.pc .pz-pn button:hover{border-color:var(--accent);color:var(--accent)}
+body.pc .pz-panel .edroot .bt{font-size:16px}
+body.pc .pz-panel .day .ed-tools{position:sticky;top:0!important;left:auto;right:auto;transform:none;z-index:3;background:var(--surface);padding:6px 0;border-bottom:1px solid var(--line);margin:0 0 8px}
+body.pc .pz-panel .ed-tools-in{max-width:none;margin:0}
+
+body.pc .pz-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.pc .pz-list{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
+body.pc .pz-list h4{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;margin-bottom:8px}
+body.pc .pz-list h4 em{font-style:normal;font-size:12.5px;padding:2px 10px;border-radius:20px;background:var(--soft);color:var(--muted)}
+body.pc .pz-list.ok h4{color:var(--good)}
+body.pc .pz-list.late h4{color:var(--bad)}
+body.pc .pz-list.next h4{color:var(--accent)}
+body.pc .pz-rows{max-height:340px;overflow-y:auto;scrollbar-width:thin}
+body.pc .pzr{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;padding:8px 6px;border-radius:10px;border-top:1px solid var(--line);font-size:13.5px}
+body.pc .pzr:first-child{border-top:0}
+body.pc .pzr:hover{background:var(--soft)}
+body.pc .pzr-d{flex:none;min-width:58px;font-style:normal;font-size:12px;font-weight:700;color:var(--muted);padding-top:1px}
+body.pc .pzr span{min-width:0;overflow-wrap:anywhere}
+body.pc .pzr small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+body.pc .pz-emp{padding:18px 6px;color:var(--muted);font-size:13.5px;text-align:center}
+body.pc .plc{position:relative}
+}
+
+@media (min-width:900px) and (max-width:1499px){
+body.pc{--sbw:88px}
+body.pc .dock{padding:16px 8px}
+body.pc .dock::before{content:"ML";font-size:19px;text-align:center;padding:0 0 16px}
+body.pc .dk-b{flex-direction:column;gap:4px;padding:10px 0 8px;font-size:10.5px;justify-content:center}
+body.pc .tb-in{padding-inline:20px}
+body.pc #app{padding:0 20px 60px}
+body.pc .pz-ttl{min-width:150px;font-size:22px}
+body.pc .pz-chip{min-width:96px;padding:7px 12px}
 }
 </style>
 </head>
@@ -2307,14 +2394,6 @@ function homeMonth(){
   return sum+`<div class="card hmcal">${calendar(days,d=>{const p=dayProg(d),has=dayHas(d),all=p.t&&p.d===p.t;return`<button class="cc hmc ${d===t?'today':''} ${has?'has':''} ${all?'all':''}" data-act="openday" data-d="${d}"><span class="hn">${+d.slice(8)}</span><small>${p.t?p.d+'/'+p.t:(has?'•':'')}</small></button>`})}<p class="muted mleg"><i class="mdot"></i> كتابة &nbsp; <i class="mdot full"></i> كل المهام منجزة</p></div>`;
 }
 const isPC=()=>document.body.classList.contains('pc');
-function pcAside(){
-  const p=ui.period;let m='',w='';
-  try{ui.period='month';m=homeMonth()}catch(e){}
-  try{ui.period='week';w=homeWeek()}catch(e){}
-  ui.period=p;
-  return`<aside class="pcside"><h4 class="pch">الشهر</h4>${m}<h4 class="pch">هذا الأسبوع</h4>${w}</aside>`;
-}
-const pcWrap=h=>isPC()?`<div class="pcday"><div class="pcmain">${h}</div>${pcAside()}</div>`:h;
 function applyView(){
   let m=null;try{m=localStorage.getItem('hayati-view')}catch(e){}
   const pc=m?m==='pc':innerWidth>=900;
@@ -2328,35 +2407,102 @@ document.addEventListener('keydown',e=>{
   let b=null;
   if(e.key==='ArrowRight')b=document.querySelector('[data-act="shift"][data-v="-1"]');
   else if(e.key==='ArrowLeft')b=document.querySelector('[data-act="shift"][data-v="1"]');
+  else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&typeof ui!=='undefined'){const q=fmt(addDays(parse(ui.anchor),e.key==='ArrowUp'?-7:7));b=document.querySelector('[data-act="pcpick"][data-d="'+q+'"]')}
   else if(e.key==='t'||e.key==='T'||e.key==='ت')b=document.querySelector('[data-act="today"]');
   else if(/^[1-5]$/.test(e.key))b=document.querySelector('.dk-b[data-t="'+TABS[+e.key-1][0]+'"]');
   if(b){e.preventDefault();b.click()}
 });
-function viewHome(){
-  if(ui.period==='year')ui.period='month';
-  if(ui.period==='week')return periodBar(HK)+homeWeek();
-  if(ui.period==='month')return periodBar(HK)+homeMonth();
-  const d=ui.anchor,doc=data.days[d];
-  const lt=doc&&(doc.title||'').trim();
-  return periodBar(HK)+pcWrap(`<div class="edroot day" data-date="${d}">${toolsBar()}
+const edHtml=(d,k)=>{const doc=(k?data.sem[k].days:data.days)[d],lt=doc&&(doc.title||'').trim();
+  return`<div class="edroot day" data-date="${d}"${k?` data-sem="${k}"`:''}>${toolsBar()}
 ${lt?`<input class="ed-title day-title" value="${esc(doc.title)}" autocomplete="off" aria-label="عنوان اليوم">`:''}
 <div class="ed-blocks"></div>
 <div class="ed-tail"></div>
-<div class="slash" hidden></div></div>`);
+<div class="slash" hidden></div></div>`};
+
+/* ---------- desktop planner ---------- */
+const pcMonthDays=()=>{const a=parse(ui.anchor);return daysBetween(new Date(a.getFullYear(),a.getMonth(),1),new Date(a.getFullYear(),a.getMonth()+1,0))};
+const pcWeekDays=()=>{const a=parse(ui.anchor),s0=addDays(a,-a.getDay());return daysBetween(s0,addDays(s0,6))};
+function plLines(L,max){
+  return L.slice(0,max).map(l=>l.c?`<div class="pll ck ${l.x?'dn':''}"><i class="plk">${l.x?'✓':''}</i><span>${esc(l.t)}</span></div>`:l.h?`<div class="pll hd"><span>${esc(l.t)}</span></div>`:`<div class="pll"><i class="pld"></i><span>${esc(l.t)}</span></div>`).join('')+(L.length>max?`<div class="pll more">+${L.length-max} أخرى</div>`:'');
+}
+function plCell(d,wk){
+  const t=today(),L=dayLines(d),p=dayProg(d),dt=parse(d);
+  const cls=['plc',d===t?'today':'',d===ui.anchor?'sel':'',d<t?'past':'',d>t?'fut':'',L.length?'has':'',d<t&&p.d<p.t?'late':'',p.t&&p.d===p.t?'all':''].filter(Boolean).join(' ');
+  return`<button class="${cls}" data-act="pcpick" data-d="${d}"><div class="plc-h"><b>${+d.slice(8)}</b>${wk?`<small>${dt.toLocaleDateString(LOC,{weekday:'long'})}</small>`:''}${p.t?`<span class="plc-c">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="plc-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}<div class="plc-b">${plLines(L,wk?16:3)}</div></button>`;
+}
+function plGridHtml(){
+  const wk=ui.pcg==='week',days=wk?pcWeekDays():pcMonthDays();
+  const heads=[0,1,2,3,4,5,6].map(i=>`<div class="plgh">${new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'long'})}</div>`).join('');
+  const lead=wk?0:parse(days[0]).getDay();
+  return`<div class="plg ${wk?'wide':''}">${heads}${'<div></div>'.repeat(lead)}${days.map(d=>plCell(d,wk)).join('')}</div>`;
+}
+function plData(){
+  const days=pcMonthDays(),t=today(),R={done:[],late:[],next:[]};let T=0,D=0,W=0,P=0;
+  days.forEach(d=>{
+    if(dayHas(d))W++;
+    dayLines(d).filter(l=>l.c).forEach(l=>{T++;const r={d,t:l.t,n:l.n};
+      if(l.x){D++;R.done.push(r)}else if(d<=t){P++;R.late.push(r)}else R.next.push(r)});
+  });
+  R.done.reverse();R.late.reverse();
+  return{T,D,W,P,R,n:days.length};
+}
+function plStatsHtml(){
+  const x=plData(),pc=x.T?Math.round(x.D/x.T*100):0;
+  return`<div class="pz-chip"><b>${x.D}<small>/${x.T}</small></b><span>منجزة هذا الشهر</span></div>
+<div class="pz-chip ${x.P?'warn':''}"><b>${x.P}</b><span>متأخرة</span></div>
+<div class="pz-chip"><b>${x.W}<small>/${x.n}</small></b><span>أيام فيها كتابة</span></div>
+<div class="pz-chip pc"><b>${pc}%</b><div class="pz-pbar"><i style="width:${pc}%"></i></div></div>`;
+}
+function plListsHtml(){
+  const x=plData(),dl=d=>parse(d).toLocaleDateString(LOC,{weekday:'short',day:'numeric'});
+  const col=(ttl,cls,arr,emp)=>`<section class="pz-list ${cls}"><h4><span>${ttl}</span><em>${arr.length}</em></h4><div class="pz-rows">${arr.length?arr.map(r=>`<button class="pzr" data-act="pcpick" data-d="${r.d}"><i class="pzr-d">${dl(r.d)}</i><span>${esc(r.t)}${r.n?`<small>${esc(r.n)}</small>`:''}</span></button>`).join(''):`<p class="pz-emp">${emp}</p>`}</div></section>`;
+  return col('ما أنجزته','ok',x.R.done,'لم تُنجز مهمة بعد هذا الشهر')+col('ما بقي ولم يُنجز','late',x.R.late,'لا شيء متأخر 👌')+col('القادم والمخطط له','next',x.R.next,'لا مهام مخططة للأيام القادمة');
+}
+function plPanelSub(){const p=dayProg(ui.anchor);return p.t?`<bdi>${p.d}/${p.t}</bdi> مهام منجزة`:'اكتب خطة يومك'}
+function pcPlanner(ed){
+  const wk=ui.pcg==='week',a=parse(ui.anchor),o={day:'numeric',month:'long'};
+  const title=wk?(()=>{const w=pcWeekDays();return '<bdi>'+parse(w[0]).toLocaleDateString(LOC,o)+'</bdi> – <bdi>'+parse(w[6]).toLocaleDateString(LOC,o)+'</bdi>'})():a.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+  const p=dayProg(ui.anchor);
+  return`<div class="pz">
+<div class="pz-top">
+<div class="pz-nav"><button class="pz-nb" data-act="pcnav" data-v="-1" aria-label="السابق">›</button><div class="pz-ttl">${title}</div><button class="pz-nb" data-act="pcnav" data-v="1" aria-label="التالي">‹</button></div>
+<button class="pz-today" data-act="today">اليوم</button>
+<div class="pz-seg"><button data-act="pcg" data-v="month" class="${wk?'':'on'}">شهر</button><button data-act="pcg" data-v="week" class="${wk?'on':''}">أسبوع</button></div>
+<div class="pz-stats" id="plstats">${plStatsHtml()}</div>
+</div>
+<div class="pz-main">
+<div class="pz-gridw" id="plgrid">${plGridHtml()}</div>
+<aside class="pz-panel"><div class="pz-ph"><div><b>${a.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})}</b><small id="plps">${plPanelSub()}</small></div><div class="pz-pn"><button data-act="shift" data-v="-1" aria-label="اليوم السابق">›</button><button data-act="shift" data-v="1" aria-label="اليوم التالي">‹</button></div></div>${ed}</aside>
+</div>
+<div class="pz-lists" id="pllists">${plListsHtml()}</div>
+</div>`;
+}
+function mountPL(){
+  const panel=document.querySelector('.pz-panel');if(!panel)return;
+  let tm=null;
+  const refresh=()=>{
+    const g=$('#plgrid'),st=$('#plstats'),ls=$('#pllists'),ps=$('#plps');
+    if(g)g.innerHTML=plGridHtml();if(st)st.innerHTML=plStatsHtml();if(ls)ls.innerHTML=plListsHtml();if(ps)ps.innerHTML=plPanelSub();
+  };
+  ['input','click','keyup'].forEach(ev=>panel.addEventListener(ev,()=>{clearTimeout(tm);tm=setTimeout(refresh,350)}));
+}
+
+function viewHome(){
+  if(isPC()){ui.period='day';return pcPlanner(edHtml(ui.anchor,null))}
+  if(ui.period==='year')ui.period='month';
+  if(ui.period==='week')return periodBar(HK)+homeWeek();
+  if(ui.period==='month')return periodBar(HK)+homeMonth();
+  return periodBar(HK)+edHtml(ui.anchor,null);
 }
 const SEMN={s3:'S3',s4:'S4'};
 const semTemplate=()=>[{id:uid(),type:'text',html:'',done:false}];
 function viewSem(k){
-  if(ui.period==='year')ui.period='month';
   const head=`<div class="hn-h" style="margin-top:12px"><b>${SEMN[k]} · Informatique</b></div>`;
+  if(isPC()){ui.period='day';return`<div class="semv">${head}${pcPlanner(edHtml(ui.anchor,k))}</div>`}
+  if(ui.period==='year')ui.period='month';
   if(ui.period==='week')return`<div class="semv">${head}${periodBar(HK)}${homeWeek()}</div>`;
   if(ui.period==='month')return`<div class="semv">${head}${periodBar(HK)}${homeMonth()}</div>`;
-  const d=ui.anchor,doc=data.sem[k].days[d],lt=doc&&(doc.title||'').trim();
-  return`<div class="semv">${head}${periodBar(HK)}${pcWrap(`<div class="edroot day" data-date="${d}" data-sem="${k}">${toolsBar()}
-${lt?`<input class="ed-title day-title" value="${esc(doc.title)}" autocomplete="off" aria-label="عنوان اليوم">`:''}
-<div class="ed-blocks"></div>
-<div class="ed-tail"></div>
-<div class="slash" hidden></div></div>`)}</div>`;
+  return`<div class="semv">${head}${periodBar(HK)}${edHtml(ui.anchor,k)}</div>`;
 }
 function mountSem(){
   const root=document.querySelector('.edroot.day[data-sem]');if(!root)return;
@@ -2954,6 +3100,7 @@ function render(){
   $('#app').innerHTML=`<div class="page ${anim?'enter':''} ${(ui.tab==='home'||semKey())?'pgw':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${typeof tkBanner==='function'?tkBanner():''}${V[ui.tab]()}</div>`;
   updateNav();
   if(ui.tab==='home')mountHome();
+  if(isPC()&&(ui.tab==='home'||(ui.tab==='study'&&semKey())))mountPL();
   if(ui.tab==='habit'){if(ui.hb==='sl')mountSleep();else if(ui.hb==='ey')mountStudy();else mountHabit()}
   if(ui.tab==='prayers')mountPrayers();
   if(ui.tab==='acc')mountAcc();
@@ -2977,6 +3124,12 @@ function handle(a,D){
     case 'bdnew':case 'bdsave':case 'bdopen':if(boardAct(a,D)===2)return false;break;
     case 'netcfg':netManual(confirm('تعديل حجم الباقة الكلي؟\n(إلغاء = إدخال قراءة يدوية)')?'tot':'rem');return;
     case 'netadd':netManual('rem');return;
+    case 'pcpick':ui.anchor=D.d;ui.period='day';break;
+    case 'pcg':ui.pcg=D.v;break;
+    case 'pcnav':{const a=parse(ui.anchor),v=+D.v;
+      if(ui.pcg==='week')a.setDate(a.getDate()+7*v);
+      else{const dd=a.getDate();a.setDate(1);a.setMonth(a.getMonth()+v);a.setDate(Math.min(dd,new Date(a.getFullYear(),a.getMonth()+1,0).getDate()))}
+      ui.anchor=fmt(a);ui.period='day';break}
     case 'vmode':{const pc=!isPC();try{localStorage.setItem('hayati-view',pc?'pc':'phone')}catch(e){}applyView();break}
     case 'tab':ui.tab=D.v;try{localStorage.setItem('hayati-tab',D.v)}catch(e){}if(D.v==='home'&&ui.period==='year')ui.period='month';window.scrollTo(0,0);break;
     case 'period':ui.pf=SPER.findIndex(x=>x[0]===ui.period);ui.period=D.v;ui.cm='z';break;
