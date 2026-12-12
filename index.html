@@ -1443,6 +1443,77 @@ body.pc #app{padding:0 20px 60px}
 body.pc .pz-ttl{min-width:150px;font-size:22px}
 body.pc .pz-chip{min-width:96px;padding:7px 12px}
 }
+
+/* ===== content hub v6 ===== */
+.ctn{margin:10px 0 4px}
+.ctn button{font-size:13.5px;white-space:nowrap}
+.ctn em{font-style:normal;font-size:11px;margin-inline-start:4px;opacity:.75}
+.ctm{padding:16px}
+.ctm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ctm-h b{font-size:16px}
+.ctm-s{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.ctm-s.ok{background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good)}
+.ctnudge{font-size:13.5px;line-height:1.75;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));margin-bottom:12px}
+.ctnudge.warn{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-color:color-mix(in srgb,var(--bad) 30%,var(--line))}
+.ctf-t{font-size:18px;font-weight:800;line-height:1.5;margin:2px 0 6px;overflow-wrap:anywhere}
+.ctdots{display:flex;gap:6px;margin:6px 0 14px}
+.ctdots span{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative;padding-top:13px}
+.ctdots span::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:5px;background:var(--soft)}
+.ctdots span.d::before{background:var(--accent)}
+.ctdots span.d{color:var(--ink)}
+.ctdots span.n{color:var(--ink);font-weight:800}
+.ctdots span.n::before{background:color-mix(in srgb,var(--accent) 40%,var(--soft))}
+.ctgo{width:100%;padding:14px;font-size:16px;border-radius:14px}
+.ctrow2{display:flex;gap:8px;margin-top:8px}
+.ctrow2 .btn{flex:1}
+.spr{text-align:center;padding:14px;border-radius:16px;background:var(--soft);margin-top:12px}
+.spr-t{display:block;font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;color:var(--accent);line-height:1.2}
+.spr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.spr.ok{background:color-mix(in srgb,var(--good) 14%,var(--surface));border:1px solid var(--good)}
+.sprgo{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--surface));text-align:start}
+.sprgo i{flex:none;font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--soft)}
+.sprgo b{display:block;font-size:15px}
+.sprgo small{color:var(--muted);font-size:12.5px}
+.sprgo:active{transform:scale(.98)}
+.ctrule{text-align:center;margin:2px 8px 8px;line-height:1.7}
+.ctlg{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--muted);margin:-4px 0 4px}
+.ctlg span{display:inline-flex;align-items:center;gap:5px}
+.ctlg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ctlg i.p{background:var(--accent)}
+.ctlg i.a{border:1.6px solid var(--accent)}
+.vk-d.ac i{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ctadd{display:flex;gap:8px;align-items:center}
+.ctadd .btn{flex:none;width:46px;padding:9px 0;font-size:20px;line-height:1.2}
+.ctpk{width:100%;margin-top:10px;padding:11px}
+.ctip{margin:10px 2px 0;line-height:1.7}
+.ctfl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0}
+.ctfl button{flex:none;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700}
+.ctfl button.on{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-color:var(--accent);color:var(--accent)}
+.ctl{padding:4px 14px}
+.cti{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.cti:first-child{border-top:0}
+.cti-t{flex:1;min-width:0;text-align:start;display:flex;flex-direction:column;gap:2px;font-weight:700;overflow-wrap:anywhere}
+.cti-t small{color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cti-s{flex:none;font-size:22px;line-height:1;padding:6px;color:var(--muted)}
+.cti-s.on{color:#F2B84B}
+.cti-g,.cti-now{flex:none;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px}
+.cti-g{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent)}
+.cti-now{background:var(--accent);color:var(--accent-ink)}
+.ctpl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;padding:12px 6px}
+.ctpl b{display:block;font-size:20px;font-weight:800;line-height:1.3}
+.ctpl span{font-size:11px;color:var(--muted)}
+.ctpl .g b{color:var(--good)}
+.ctg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ctp{padding:10px 0;border-top:1px solid var(--line)}
+.ctg-h+.ctp{border-top:0}
+.ctp-t{display:block;width:100%;text-align:start;font-weight:700;overflow-wrap:anywhere;margin-bottom:8px}
+.ctp-a{display:flex;gap:8px}
+.ctp-g{flex:1;padding:9px 12px;font-size:14px}
+.ctp-b{flex:none;width:46px;padding:9px 0}
+.ctdn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);text-align:start}
+.ctg-h+.ctdn{border-top:0}
+.ctdn span{overflow-wrap:anywhere}
+.ctdn small{flex:none;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -1745,6 +1816,11 @@ function fixData(){
   Object.keys(so.vday).forEach(k=>{if(!/^\d{4}-\d\d-\d\d$/.test(k)||(so.vday[k]!==1&&so.vday[k]!==2))delete so.vday[k]});
   if(!Array.isArray(so.vids))so.vids=so.posts.map(p=>({id:p.id,d:(p.st===4&&p.done)?fmt(new Date(p.done)):p.d,h:p.t||'',s:p.n||'',c:'',ok:p.st===4,done:+p.done||0}));
   so.vids=so.vids.filter(v=>v&&typeof v==='object'&&v.id&&/^\d{4}-\d\d-\d\d$/.test(v.d||'')).map(v=>({id:v.id,d:v.d,h:String(v.h||''),s:String(v.s||''),c:String(v.c||''),ok:!!v.ok,done:+v.done||0}));
+  if(!Array.isArray(so.ideas))so.ideas=[];
+  so.ideas=so.ideas.filter(x=>x&&typeof x==='object'&&x.id).map(x=>({id:String(x.id),t:String(x.t||''),n:String(x.n||''),st:Math.max(0,Math.min(4,Math.round(+x.st)||0)),star:!!x.star,c:+x.c||0,pd:/^\d{4}-\d\d-\d\d$/.test(x.pd||'')?x.pd:''}));
+  if(!so.act||typeof so.act!=='object'||Array.isArray(so.act))so.act={};
+  Object.keys(so.act).forEach(k=>{if(!/^\d{4}-\d\d-\d\d$/.test(k)||!(+so.act[k]>0))delete so.act[k]});
+  so.focus=typeof so.focus==='string'?so.focus:'';
   const dh={ig:'abdellah.tech',tt:'abdellah_tech0',yt:'@abdellah_tech.01',fb:'Abdellah Tech'};
   Object.keys(dh).forEach(k=>{if(typeof so.h[k]!=='string')so.h[k]=dh[k]});
   so.vgoal=Math.round(+so.vgoal)>0?Math.round(+so.vgoal):100;so.wg=+so.wg||3;so.last=+so.last||0;
@@ -2094,19 +2170,111 @@ function parseGoal(s){
 const fmtK=n=>n>=1000?(Math.round(n/100)/10).toString().replace(/\.0$/,'')+'K':String(n);
 function soTracker(){
   const S=data.soc,t=today(),set=new Set([...S.vids.map(v=>v.d),...Object.keys(S.vday)].filter(soEff));
-  const total=set.size,goal=S.vgoal>0?S.vgoal:100,pct=Math.min(1,total/goal),cur=soStreak(set),td=set.has(t);
+  const act=ctActSet(),total=set.size,goal=S.vgoal>0?S.vgoal:100,pct=Math.min(1,total/goal),cur=soStreak(set),td=set.has(t);
   const nowK=t.slice(0,7),nDone=[...set].filter(d=>d.slice(0,7)===nowK).length;
   const C=289.03,off=(C*(1-pct)).toFixed(2),deg=Math.round(pct*360);
-  const days=[6,5,4,3,2,1,0].map((k,i)=>{const d=fmt(addDays(parse(t),-k)),ok=set.has(d);
-    return`<div class="vk-d ${ok?'ok':''} ${k===0?'td':''}" style="--i:${i}"><i>${ok?'✓':''}</i><span>${parse(d).toLocaleDateString(LOC,{weekday:'short'})}</span></div>`}).join('');
+  const days=[6,5,4,3,2,1,0].map((k,i)=>{const d=fmt(addDays(parse(t),-k)),ok=set.has(d),ac=!ok&&act.has(d);
+    return`<div class="vk-d ${ok?'ok':''} ${ac?'ac':''} ${k===0?'td':''}" style="--i:${i}"><i>${ok?'✓':ac?'•':''}</i><span>${parse(d).toLocaleDateString(LOC,{weekday:'short'})}</span></div>`}).join('');
   const goalUi=ui.vgedit
     ?`<div class="vk-ed"><input id="vgi" value="${fmtK(goal)}" placeholder="مثال: 1K" autocomplete="off" data-enter="vgsave"><button class="btn" data-act="vgsave">حفظ</button></div><small>اكتب 500 أو 1K أو 2.5K</small>`
     :`<button class="vk-goal" data-act="vgedit">🎯 <span>الهدف</span> <em>${fmtK(goal)}</em></button><small>${total>=goal?'تحقق الهدف 🎉':'متبقي '+nf(goal-total)+' · '+Math.round(pct*100)+'%'}</small>`;
   const hero=`<button class="vtd ${td?'ok':''}" data-act="sovtoday"><i>${td?'✓':'🎬'}</i><div><b>${td?'سويت فيديو اليوم 🔥':'سويت فيديو اليوم؟'}</b><small>${td?'اضغط للتراجع':'اضغط أول ما تخلص'}</small></div></button>`;
-  return`<div class="card vtk"><div class="vk-top"><div class="vk-rw"><svg class="vk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="vk-bg" cx="60" cy="60" r="46"/><circle class="vk-r" cx="60" cy="60" r="46" transform="rotate(-90 60 60)" style="--c:${C};--o:${off}"/><g class="vk-o" style="--deg:${deg}deg"><circle class="vk-hd" cx="60" cy="14" r="4.5"/></g></svg><div class="vk-n"><b data-cnt="${total}">${nf(total)}</b><span>فيديو</span></div></div><div class="vk-side">${goalUi}<div class="vk-st"><span>🔥 ${cur} يوم</span><span>📅 ${nDone} هذا الشهر</span></div></div></div><div class="vk-days">${days}</div>${hero}</div>`;
+  return`<div class="card vtk"><div class="vk-top"><div class="vk-rw"><svg class="vk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="vk-bg" cx="60" cy="60" r="46"/><circle class="vk-r" cx="60" cy="60" r="46" transform="rotate(-90 60 60)" style="--c:${C};--o:${off}"/><g class="vk-o" style="--deg:${deg}deg"><circle class="vk-hd" cx="60" cy="14" r="4.5"/></g></svg><div class="vk-n"><b data-cnt="${total}">${nf(total)}</b><span>فيديو</span></div></div><div class="vk-side">${goalUi}<div class="vk-st"><span>🔥 ${cur} يوم</span><span>📅 ${nDone} هذا الشهر</span></div></div></div><div class="vk-days">${days}</div><div class="ctlg"><span><i class="p"></i>نشر</span><span><i class="a"></i>خطوة عمل</span></div>${hero}</div>`;
 }
 
-function soPage(){return soTracker()+`<div class="edroot vid">${toolsBar()}<div class="ed-blocks"></div><div class="ed-tail" style="min-height:62vh"></div><div class="slash" hidden></div></div>`}
+/* ===== content hub v6: today · ideas · pipeline · notes ===== */
+const CTS=[['td','اليوم'],['id','الأفكار'],['pr','الإنتاج'],['nt','ملاحظات']];
+const CTST=['فكرة','سكربت جاهز','تم التصوير','جاهز للنشر','منشور'];
+const CTSH=['فكرة','سكربت','مصوّر','جاهز','منشور'];
+const CTSTEP=['السكربت','التصوير','المونتاج','النشر'];
+const CTNEXT=['✍️ كتبت السكربت','🎥 صوّرت','✂️ خلّصت المونتاج','🚀 نشرت'];
+function soAct(d){const A=data.soc.act;A[d]=(A[d]||0)+1}
+function ctPubSet(){const S=data.soc;return new Set([...S.vids.map(v=>v.d),...Object.keys(S.vday)].filter(soEff))}
+function ctActSet(){const s=ctPubSet();Object.keys(data.soc.act).forEach(k=>s.add(k));return s}
+function ctFocus(){
+  const S=data.soc,I=S.ideas;
+  const x=I.find(y=>y.id===S.focus&&y.st<4);if(x)return x;
+  const w=I.filter(y=>y.st>=1&&y.st<4);
+  return w.length?w.reduce((a,b)=>b.st>a.st?b:a):null;
+}
+function ctNudge(act,t){
+  if(act.has(t))return null;
+  let last='';act.forEach(d=>{if(d<t&&d>last)last=d});
+  if(!last)return{c:'',m:'ابدأ بأصغر خطوة ممكنة: اكتب فكرة واحدة (30 ثانية). هذا يُحسب يوماً كاملاً.'};
+  const gap=Math.round((parse(t)-parse(last))/864e5);
+  if(gap<=1)return{c:'',m:'سلسلتك حيّة 🔥 أي خطوة صغيرة اليوم تحفظها. لا تحتاج فيديو كاملاً.'};
+  if(gap===2)return{c:'warn',m:'فاتك أمس. القاعدة الذهبية: لا تفوّت يومين متتاليين. خطوة واحدة اليوم ترجعك للمسار.'};
+  return{c:'warn',m:'انقطعت '+(gap-1)+' أيام، وهذا يحصل للجميع. لا تعوّض ما فات: ابدأ بأصغر خطوة اليوم (فكرة أو 10 دقائق).'};
+}
+const ctMS=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function ctMission(act,t){
+  const S=data.soc,f=ctFocus(),pool=S.ideas.filter(x=>x.st===0).length,on=act.has(t),ng=ctNudge(act,t);
+  const spr=ui.spr&&ui.spr>Date.now()?ui.spr:0,left=spr?Math.max(0,Math.round((spr-Date.now())/1000)):0;
+  let body;
+  if(f){
+    const dots=CTSTEP.map((n,i)=>`<span class="${i<f.st?'d':i===f.st?'n':''}">${n}</span>`).join('');
+    body=`<div class="ctf-t">${esc(f.t)}</div><div class="ctdots">${dots}</div><button class="btn ctgo" data-act="ctgo" data-id="${f.id}">${CTNEXT[f.st]}</button><div class="ctrow2">${pool?`<button class="btn ghost" data-act="ctpick">🎲 غيّر الفكرة</button>`:''}<button class="btn ghost" data-act="ctedit" data-id="${f.id}">📝 التفاصيل</button></div>`;
+  }else if(pool){
+    body=`<p class="muted" style="margin:0 0 10px">لا تفكّر ماذا تصوّر. دع التطبيق يختار لك.</p><button class="btn ctgo" data-act="ctpick">🎲 اسحب لي فكرة وابدأ</button><button class="link" data-act="ctsub" data-v="id">أو اختر من أفكارك (${pool})</button>`;
+  }else{
+    body=`<p class="muted" style="margin:0 0 8px">ما عندك أفكار بعد. اكتب أول فكرة، أي فكرة حتى لو ناقصة:</p><div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="فكرة فيديو…" autocomplete="off"><button class="btn" data-act="ctadd">+</button></div>`;
+  }
+  const sp=spr
+    ?`<div class="spr"><span class="spr-t">${ctMS(left)}</span><small>اشتغل الآن ولا تحكم على النتيجة. فقط ابدأ.</small><button class="link" data-act="ctsprintx">إلغاء</button></div>`
+    :ui.sprDone
+      ?`<div class="spr ok"><b>🎉 أحسنت! 10 دقائق = يوم محسوب</b><small>كمّل إن أحببت أو توقف مرتاحاً، الاثنان مقبولان.</small><div class="ctrow2"><button class="btn" data-act="ctsprint">+10 دقائق</button><button class="btn ghost" data-act="ctsprintok">تم</button></div></div>`
+      :`<button class="sprgo" data-act="ctsprint"><i>⏱</i><div><b>ابدأ 10 دقائق فقط</b><small>أصعب جزء هو البداية، وبعدها قرّر.</small></div></button>`;
+  return`<div class="card ctm"><div class="ctm-h"><b>🎯 مهمّة اليوم</b><span class="ctm-s ${on?'ok':''}">${on?'✓ يومك محسوب':'لم يُحسب بعد'}</span></div>${ng?`<div class="ctnudge ${ng.c}">${ng.m}</div>`:''}${body}${sp}</div>`;
+}
+function ctToday(){
+  const S=data.soc,t=today(),act=ctActSet(),pub=ctPubSet();
+  const stA=soStreak(act),stP=soStreak(pub),stock=S.ideas.filter(x=>x.st===3).length;
+  const stats=`<div class="vs3"><div style="--i:0"><b style="color:var(--accent)">${stA}</b><span>⚡ سلسلة نشاط</span></div><div style="--i:1"><b>${stP}</b><span>🔥 سلسلة نشر</span></div><div style="--i:2"><b${stock?' style="color:var(--good)"':''}>${stock}</b><span>📦 جاهز للنشر</span></div></div>`;
+  return ctMission(act,t)+stats+`<p class="muted ctrule">القاعدة الذهبية: أي خطوة (فكرة، سكربت، 10 دقائق…) تحفظ سلسلة النشاط، والنشر يحفظ سلسلة النشر. لا تفوّت يومين متتاليين.</p>`+soTracker();
+}
+function ctIdeas(){
+  const S=data.soc,f=ui.ctf==='star'?'star':'all',all=S.ideas.filter(x=>x.st===0),n=all.length,ns=all.filter(x=>x.star).length,inpr=S.ideas.filter(x=>x.st>=1&&x.st<4).length;
+  const list=[...(f==='star'?all.filter(x=>x.star):all)].sort((a,b)=>(b.star-a.star)||(b.c-a.c));
+  const fc=ctFocus(),fid=fc?fc.id:'';
+  const rows=list.map(x=>`<div class="cti ${x.id===fid?'fc':''}"><button class="cti-t" data-act="ctedit" data-id="${x.id}"><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n.split('\n')[0].slice(0,70))}</small>`:''}</button><button class="cti-s ${x.star?'on':''}" data-act="ctstar" data-id="${x.id}" aria-label="مفضّلة">${x.star?'★':'☆'}</button>${x.id===fid?'<span class="cti-now">الآن</span>':`<button class="cti-g" data-act="ctfocus" data-id="${x.id}">ابدأ</button>`}</div>`).join('');
+  const flt=`<div class="ctfl"><button class="${f==='all'?'on':''}" data-act="ctflt" data-v="all">الكل ${n}</button><button class="${f==='star'?'on':''}" data-act="ctflt" data-v="star">★ المفضّلة ${ns}</button>${inpr?`<button data-act="ctsub" data-v="pr">قيد الإنتاج ${inpr} ›</button>`:''}</div>`;
+  return`<div class="card"><div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="فكرة فيديو… اكتبها قبل أن تنساها" autocomplete="off"><button class="btn" data-act="ctadd">+</button></div>${n?`<button class="btn ghost ctpk" data-act="ctpick">🎲 اسحب لي فكرة</button>`:''}${n<5?`<p class="muted ctip">💡 خزّن 10 أفكار على الأقل، حتى لا يوقفك سؤال «ماذا أصوّر اليوم؟».</p>`:''}</div>${flt}<div class="card ctl">${rows||empty(f==='star'?'لا توجد أفكار مفضّلة':'لا توجد أفكار بعد.<br>اكتب أول فكرة، فهي أسهل خطوة في يومك.')}</div>`;
+}
+function ctPipe(){
+  const S=data.soc,I=S.ideas,cnt=[0,1,2,3,4].map(i=>I.filter(x=>x.st===i).length);
+  const ov=`<div class="card ctpl">${CTSH.map((n,i)=>`<div class="${i===3&&cnt[3]?'g':''}"><b>${cnt[i]}</b><span>${n}</span></div>`).join('')}</div>`;
+  const grp=[3,2,1].map(st=>{const L=I.filter(x=>x.st===st);if(!L.length)return'';
+    return`<div class="card ctg"><div class="ctg-h"><b>${st===3?'📦 ':''}${CTST[st]}</b><span class="muted">${L.length}</span></div>${L.map(x=>`<div class="ctp"><button class="ctp-t" data-act="ctedit" data-id="${x.id}">${esc(x.t)}</button><div class="ctp-a"><button class="btn ctp-g" data-act="ctgo" data-id="${x.id}">${CTNEXT[st]}</button><button class="btn ghost ctp-b" data-act="ctback" data-id="${x.id}" aria-label="تراجع خطوة">↩</button></div></div>`).join('')}</div>`}).join('');
+  const none=cnt[1]+cnt[2]+cnt[3]===0?`<div class="card">${empty('لا شيء قيد الإنتاج الآن.<br>افتح «الأفكار» واضغط «ابدأ» على أي فكرة.')}<button class="btn addb" data-act="ctsub" data-v="id">اذهب للأفكار</button></div>`:'';
+  const tip=cnt[3]<2?`<p class="muted ctip">📦 هدفك: 2–3 فيديوهات جاهزة دائماً. صوّر أكثر من فيديو في جلسة واحدة، فهذا ما يحميك في الأيام الثقيلة.</p>`:'';
+  const pubs=I.filter(x=>x.st===4).sort((a,b)=>(b.pd||'').localeCompare(a.pd||'')).slice(0,8);
+  const pl=pubs.length?`<div class="card"><div class="ctg-h"><b>✅ منشور</b><span class="muted">${cnt[4]}</span></div>${pubs.map(x=>`<button class="ctdn" data-act="ctedit" data-id="${x.id}"><span>${esc(x.t)}</span><small>${x.pd?parse(x.pd).toLocaleDateString(LOC,{day:'numeric',month:'short'}):''}</small></button>`).join('')}</div>`:'';
+  return ov+grp+none+tip+pl;
+}
+function soPage(){
+  const s=CTS.some(x=>x[0]===ui.cts)?ui.cts:'td',I=data.soc.ideas;
+  const bd={id:I.filter(x=>x.st===0).length,pr:I.filter(x=>x.st>=1&&x.st<4).length};
+  const nav=`<div class="seg ctn">${CTS.map(([k,n])=>`<button data-act="ctsub" data-v="${k}" class="${s===k?'on':''}">${n}${bd[k]?`<em>${bd[k]}</em>`:''}</button>`).join('')}</div>`;
+  const v=s==='td'?ctToday():s==='id'?ctIdeas():s==='pr'?ctPipe():`<div class="edroot vid">${toolsBar()}<div class="ed-blocks"></div><div class="ed-tail" style="min-height:62vh"></div><div class="slash" hidden></div></div>`;
+  return nav+v;
+}
+function ideaModal(){
+  const x=data.soc.ideas.find(y=>y.id===ui.cid);if(!x)return'';
+  return`<div class="ov" data-act="ovclose"><div class="sheet pm" role="dialog" aria-modal="true"><h3>${x.st===4?'فيديو منشور':'تفاصيل الفكرة'}</h3>
+<label class="fl">العنوان</label><input id="cit" dir="auto" value="${esc(x.t)}" autocomplete="off">
+<label class="fl">الهوك / السكربت / ملاحظات</label><textarea id="cin" dir="auto" class="pmt" placeholder="الهوك، النقاط الرئيسية، الـ CTA…">${esc(x.n)}</textarea>
+<label class="pmk"><input id="cis" type="checkbox" ${x.star?'checked':''}> ★ مفضّلة</label>
+<div class="err" id="err"></div><div class="acts"><button class="btn" data-act="ctsave">حفظ</button><button class="btn ghost" data-act="ctdel">حذف</button><button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
+}
+function ctSprintTick(){
+  if(!ui.spr)return;
+  const left=Math.max(0,Math.round((ui.spr-Date.now())/1000)),el=document.querySelector('.spr-t');
+  if(left>0){if(el)el.textContent=ctMS(left);return}
+  ui.spr=0;ui.sprDone=true;soAct(today());save();hVib([200,100,200,100,300]);
+  hToast('⏱ انتهت 10 دقائق، يومك محسوب ✓');
+  if(ui.tab==='social'&&ui.sot==='ct'&&(ui.cts||'td')==='td'&&!ui.modal)render();
+}
+setInterval(ctSprintTick,1000);
 function mountVid(){const root=document.querySelector('.edroot.vid');if(!root)return;const P=()=>data.soc.page&&Array.isArray(data.soc.page.blocks)?data.soc.page:(data.soc.page={title:'',blocks:[],updated:0});mountEditor(root,P,P)}
 function soContent(){
   const S=data.soc,t=today(),by=soVBy(),vd=S.vday,set=new Set([...S.vids.map(v=>v.d),...Object.keys(vd)].filter(soEff));
@@ -3039,6 +3207,7 @@ function modalHtml(){
   if(ui.modal==='sopl')return soplModal();
   if(ui.modal==='soq')return soqModal();
   if(ui.modal==='post')return postModal();
+  if(ui.modal==='idea')return ideaModal();
   if(ui.modal==='sleep')return sleepModal();
   if(ui.modal==='slset')return slsetModal();
   if(ui.modal==='lock')return lockModal();
@@ -3343,6 +3512,40 @@ function handle(a,D){
     case 'sltg':data.sleep.tg=Math.min(14,Math.max(4,Math.round((slTg()+ +D.v)*2)/2));save();hVib(6);break;
     case 'slmonth':{const a=parse(ui.slm||today());a.setDate(1);a.setMonth(a.getMonth()+(+D.v));ui.slm=fmt(a);ui.sms=+D.v>0?1:-1;ui.slw=true;hVib(8);break}
     case 'sltoday':ui.slm=today();ui.sms=0;ui.slw=true;break;
+    case 'ctsub':ui.cts=D.v;window.scrollTo(0,0);break;
+    case 'ctflt':ui.ctf=D.v==='star'?'star':'all';break;
+    case 'ctadd':{const el=$('#ctin'),tx=el?el.value.trim():'';
+      ui.focus='#ctin';if(!tx)break;
+      data.soc.ideas.unshift({id:uid(),t:tx,n:'',st:0,star:false,c:Date.now(),pd:''});
+      soAct(today());save();hVib(10);hToast('💡 حُفظت الفكرة');break}
+    case 'ctstar':{const x=data.soc.ideas.find(y=>y.id===D.id);if(x){x.star=!x.star;save();hVib(6)}break}
+    case 'ctfocus':data.soc.focus=D.id;ui.cts='td';save();hVib(10);window.scrollTo(0,0);break;
+    case 'ctpick':{const S=data.soc,pool=S.ideas.filter(x=>x.st===0),fav=pool.filter(x=>x.star),src=fav.length?fav:pool;
+      if(!src.length){ui.cts='id';ui.focus='#ctin';break}
+      const c=src.length>1?src.filter(x=>x.id!==S.focus):src,x=c[Math.floor(Math.random()*c.length)];
+      S.focus=x.id;ui.cts='td';save();hVib([10,30,10]);window.scrollTo(0,0);break}
+    case 'ctgo':{const S=data.soc,x=S.ideas.find(y=>y.id===D.id);if(!x||x.st>=4)break;
+      const t=today();x.st++;soAct(t);
+      if(x.st===4){
+        x.pd=t;delete S.vday[t];
+        const g=S.vids.find(v=>v.d===t&&!v.ok);
+        if(g){g.ok=true;g.done=Date.now();if(!g.s)g.s=x.t}else S.vids.push({id:uid(),d:t,h:'',s:x.t,c:'',ok:true,done:Date.now()});
+        if(S.focus===x.id)S.focus='';
+        ui.burst={sel:'.ctm,.ctpl',big:true,msg:'🎉 نُشر! سلسلتك تكبر'};hVib([20,40,20]);
+      }else{S.focus=x.id;ui.burst={sel:'.ctgo,.ctpl'};hVib(12)}
+      save();break}
+    case 'ctback':{const x=data.soc.ideas.find(y=>y.id===D.id);if(x&&x.st>0&&x.st<4){x.st--;save();hVib(8)}break}
+    case 'ctedit':ui.modal='idea';ui.cid=D.id;break;
+    case 'ctsave':{const x=data.soc.ideas.find(y=>y.id===ui.cid);if(!x){ui.modal=null;break}
+      const tx=($('#cit')||{value:''}).value.trim();
+      if(!tx){const E=$('#err');if(E)E.textContent='اكتب عنوان الفكرة.';return false}
+      x.t=tx;x.n=($('#cin')||{value:''}).value.trim();x.star=!!($('#cis')&&$('#cis').checked);
+      ui.modal=null;save();hVib(10);break}
+    case 'ctdel':{if(!confirm('حذف هذه الفكرة؟'))return false;const S=data.soc;
+      S.ideas=S.ideas.filter(y=>y.id!==ui.cid);if(S.focus===ui.cid)S.focus='';ui.modal=null;save();break}
+    case 'ctsprint':ui.spr=Date.now()+600000;ui.sprDone=false;hVib(12);break;
+    case 'ctsprintx':ui.spr=0;break;
+    case 'ctsprintok':ui.sprDone=false;break;
     case 'sovmk':ui.vmv='z';ui.som=D.k;break;
     case 'sopsv':{const tx=$('#pcn').value.trim(),d=$('#pcd').value;let ok=$('#pck').checked;const E=$('#err');
       if(!d){E.textContent='حدد التاريخ.';return false}
