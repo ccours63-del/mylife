@@ -1444,76 +1444,132 @@ body.pc .pz-ttl{min-width:150px;font-size:22px}
 body.pc .pz-chip{min-width:96px;padding:7px 12px}
 }
 
-/* ===== content hub v6 ===== */
-.ctn{margin:10px 0 4px}
-.ctn button{font-size:13.5px;white-space:nowrap}
-.ctn em{font-style:normal;font-size:11px;margin-inline-start:4px;opacity:.75}
-.ctm{padding:16px}
-.ctm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.ctm-h b{font-size:16px}
-.ctm-s{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
-.ctm-s.ok{background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good)}
-.ctnudge{font-size:13.5px;line-height:1.75;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));margin-bottom:12px}
-.ctnudge.warn{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-color:color-mix(in srgb,var(--bad) 30%,var(--line))}
-.ctf-t{font-size:18px;font-weight:800;line-height:1.5;margin:2px 0 6px;overflow-wrap:anywhere}
-.ctdots{display:flex;gap:6px;margin:6px 0 14px}
-.ctdots span{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative;padding-top:13px}
-.ctdots span::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:5px;background:var(--soft)}
-.ctdots span.d::before{background:var(--accent)}
-.ctdots span.d{color:var(--ink)}
-.ctdots span.n{color:var(--ink);font-weight:800}
-.ctdots span.n::before{background:color-mix(in srgb,var(--accent) 40%,var(--soft))}
-.ctgo{width:100%;padding:14px;font-size:16px;border-radius:14px}
-.ctrow2{display:flex;gap:8px;margin-top:8px}
-.ctrow2 .btn{flex:1}
-.spr{text-align:center;padding:14px;border-radius:16px;background:var(--soft);margin-top:12px}
-.spr-t{display:block;font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;color:var(--accent);line-height:1.2}
-.spr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.spr.ok{background:color-mix(in srgb,var(--good) 14%,var(--surface));border:1px solid var(--good)}
-.sprgo{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--surface));text-align:start}
-.sprgo i{flex:none;font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--soft)}
-.sprgo b{display:block;font-size:15px}
-.sprgo small{color:var(--muted);font-size:12.5px}
-.sprgo:active{transform:scale(.98)}
-.ctrule{text-align:center;margin:2px 8px 8px;line-height:1.7}
-.ctlg{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--muted);margin:-4px 0 4px}
+/* ===== content hub v7 ===== */
+.cth{font-size:14px}
+.cth .card{padding:12px;margin:8px 0;border-radius:18px}
+.cts{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);padding:3px;margin:8px 0 10px;border-radius:15px;background:color-mix(in srgb,var(--soft) 80%,#000);border:1px solid var(--line);isolation:isolate}
+.cts>i{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:12px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#FF8A4C));transform:translateX(calc(var(--t)*100%));animation:ctsl .36s cubic-bezier(.3,1.25,.4,1) both}
+@keyframes ctsl{from{transform:translateX(calc(var(--f)*100%))}to{transform:translateX(calc(var(--t)*100%))}}
+.cts button{position:relative;z-index:1;padding:8px 0;font-weight:700;font-size:13.5px;color:var(--muted);transition:color .25s}
+.cts button.on{color:var(--accent-ink)}
+.cts em{font-style:normal;font-size:10.5px;margin-inline-start:5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.cts.sm{margin:0 0 8px}.cts.sm button{padding:6px 0;font-size:12.5px}
+.ctdh{display:flex;gap:14px;align-items:center}
+.ctrw{position:relative;width:84px;height:84px;flex:none;direction:ltr}
+.ctrw svg{width:100%;height:100%;display:block;overflow:visible}
+.rb{fill:none;stroke:var(--soft);stroke-width:8}
+.rr{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--o);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 50%,transparent))}
+.rn{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:1px}
+.rn b{font-size:22px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rn span{font-size:10.5px;color:var(--muted)}
+.ctdi{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ctnv{display:flex;align-items:center;gap:6px}
+.ctnv>button:not(.ctnl){flex:none;width:32px;height:32px;border-radius:11px;background:var(--soft);font-size:19px;line-height:1;transition:transform .15s,opacity .2s}
+.ctnv>button:not(.ctnl):active{transform:scale(.88)}
+.ctnv>button:disabled{opacity:.3}
+.ctnl{flex:1;min-width:0;text-align:center;line-height:1.25}
+.ctnl b{display:block;font-size:15px}
+.ctnl small{color:var(--muted);font-size:11.5px}
+.ctpills{display:flex;gap:6px}
+.ctp1{flex:1;padding:7px 4px;border-radius:11px;background:var(--soft);font-weight:700;font-size:13px;color:var(--muted);transition:background .25s,color .25s,transform .15s}
+.ctp1:active{transform:scale(.94)}
+.ctp1.on.p{background:var(--good);color:#04140f}
+.ctp1.on.m{background:color-mix(in srgb,var(--bad) 80%,#000);color:#fff}
+.ctch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0}
+.ctch>*{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.ctch b{color:var(--ink);font-size:14px}
+.ctge{padding:2px 4px 2px 10px!important}
+.ctge input{width:64px;padding:4px 6px;border-radius:8px;text-align:center;direction:ltr}
+.ctge button{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.ctnote{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin:2px 4px 6px}
+.ctnote i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;animation:ctpulse 1.8s ease-in-out infinite}
+.ctnote.warn{color:var(--bad)}.ctnote.warn i{background:var(--bad)}
+@keyframes ctpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.ctf-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;min-height:28px}
+.ctf-h b{font-size:12px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.spb{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font-weight:800;font-size:12.5px;transition:transform .15s}
+.spb:active{transform:scale(.92)}
+.spb.ok{background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good)}
+.spt{display:inline-flex;align-items:center;gap:8px;padding:2px 3px 2px 12px;border-radius:999px;background:var(--soft)}
+.spr-t{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);direction:ltr}
+.spt button{width:24px;height:24px;border-radius:50%;background:var(--surface);color:var(--muted);font-size:11px}
+.ctf-t{font-size:17px;font-weight:800;line-height:1.45;overflow-wrap:anywhere;margin-bottom:10px}
+.ctsteps{display:flex;gap:6px;margin-bottom:12px}
+.ctsteps span{flex:1;display:flex;flex-direction:column;gap:5px;font-size:10.5px;color:var(--muted)}
+.ctsteps span.d,.ctsteps span.n{color:var(--ink)}
+.ctsteps i{height:5px;border-radius:5px;background:var(--soft);display:block;position:relative;overflow:hidden}
+.ctsteps .d i{background:var(--accent)}
+.ctsteps .n i::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:.4;animation:ctpulse 1.6s ease-in-out infinite}
+.ctfa{display:flex;gap:8px;align-items:center}
+.ctgo{flex:1;width:100%;padding:12px;font-size:15px;border-radius:14px}
+.ctic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:17px;line-height:1;color:var(--muted);transition:transform .15s,background .2s,color .2s}
+.ctic:active{transform:scale(.85)}
+.ctic.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--soft))}
+.ctic.star.on{color:#F2B84B;background:color-mix(in srgb,#F2B84B 16%,var(--soft))}
+.ctic.go{background:var(--accent);color:var(--accent-ink);font-size:21px;font-weight:700}
+.ctadd{display:flex;gap:8px;align-items:center;margin:2px 0 8px}
+.ctadd input{border-radius:14px;padding:10px 14px}
+.ctadd .ctic{width:42px;height:42px;font-size:19px}
+.ctplus{flex:none;width:42px;height:42px;padding:0;font-size:22px;line-height:1;border-radius:14px}
+.ctdl .ctf-h{margin-bottom:4px}
+.ctdr{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:13.5px;overflow-wrap:anywhere}
+.ctdr i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--good);margin-top:8px}
+.ctbar{height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin:10px 0 2px}
+.ctbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--good));transform-origin:left}
+.ctcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.ctwd{text-align:center;font-size:10.5px;color:var(--muted);font-weight:700;padding-bottom:2px}
+.ctd{aspect-ratio:1;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink);position:relative;transition:transform .15s,background .25s}
+.ctd:active{transform:scale(.88)}
+.ctd:disabled{opacity:.28}
+.ctd.p{background:linear-gradient(145deg,var(--good),color-mix(in srgb,var(--good) 55%,var(--accent)));color:#04140f}
+.ctd.p::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:#04140f;opacity:.5}
+.ctd.w{background:color-mix(in srgb,var(--accent) 14%,var(--soft));box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctd.m{background:color-mix(in srgb,var(--bad) 22%,var(--soft));color:var(--bad)}
+.ctd.td{outline:2px solid var(--accent);outline-offset:2px}
+.ctd.pop{animation:ctpp .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ctpp{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
+.ctlg{display:flex;justify-content:center;gap:16px;font-size:11px;color:var(--muted);margin-top:12px}
 .ctlg span{display:inline-flex;align-items:center;gap:5px}
-.ctlg i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.ctlg i.p{background:var(--accent)}
-.ctlg i.a{border:1.6px solid var(--accent)}
-.vk-d.ac i{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.ctadd{display:flex;gap:8px;align-items:center}
-.ctadd .btn{flex:none;width:46px;padding:9px 0;font-size:20px;line-height:1.2}
-.ctpk{width:100%;margin-top:10px;padding:11px}
-.ctip{margin:10px 2px 0;line-height:1.7}
-.ctfl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0}
-.ctfl button{flex:none;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700}
-.ctfl button.on{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-color:var(--accent);color:var(--accent)}
-.ctl{padding:4px 14px}
-.cti{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-.cti:first-child{border-top:0}
-.cti-t{flex:1;min-width:0;text-align:start;display:flex;flex-direction:column;gap:2px;font-weight:700;overflow-wrap:anywhere}
-.cti-t small{color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cti-s{flex:none;font-size:22px;line-height:1;padding:6px;color:var(--muted)}
-.cti-s.on{color:#F2B84B}
-.cti-g,.cti-now{flex:none;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px}
-.cti-g{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent)}
-.cti-now{background:var(--accent);color:var(--accent-ink)}
-.ctpl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;padding:12px 6px}
-.ctpl b{display:block;font-size:20px;font-weight:800;line-height:1.3}
-.ctpl span{font-size:11px;color:var(--muted)}
-.ctpl .g b{color:var(--good)}
-.ctg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.ctp{padding:10px 0;border-top:1px solid var(--line)}
-.ctg-h+.ctp{border-top:0}
-.ctp-t{display:block;width:100%;text-align:start;font-weight:700;overflow-wrap:anywhere;margin-bottom:8px}
-.ctp-a{display:flex;gap:8px}
-.ctp-g{flex:1;padding:9px 12px;font-size:14px}
-.ctp-b{flex:none;width:46px;padding:9px 0}
-.ctdn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);text-align:start}
-.ctg-h+.ctdn{border-top:0}
-.ctdn span{overflow-wrap:anywhere}
-.ctdn small{flex:none;color:var(--muted);font-size:12px}
+.ctlg i{width:9px;height:9px;border-radius:3px;display:inline-block;background:var(--soft)}
+.ctlg i.p,.ctg7 i.p{background:var(--good)}
+.ctlg i.w,.ctg7 i.w{background:color-mix(in srgb,var(--accent) 60%,var(--soft))}
+.ctlg i.m,.ctg7 i.m{background:color-mix(in srgb,var(--bad) 60%,var(--soft))}
+.cty3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cty{text-align:start;padding:8px;border-radius:14px;background:var(--soft);border:1px solid transparent;transition:transform .15s,border-color .2s}
+.cty:active{transform:scale(.95)}
+.cty:disabled{opacity:.4}
+.cty.cur{border-color:var(--accent)}
+.cty b{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:6px}
+.cty b small{color:var(--good);font-size:11px;font-weight:800}
+.ctg7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ctg7 i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:block}
+.ctg7 i.e{background:none}
+.ctg7 i.td{outline:1.5px solid var(--ink);outline-offset:0}
+.ctfl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 8px;padding:2px}
+.ctfl button{flex:none;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s,transform .15s}
+.ctfl button:active{transform:scale(.92)}
+.ctfl button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ctfl em{font-style:normal;opacity:.7;margin-inline-start:5px;font-size:11px}
+.cti{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;margin-bottom:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.cti.fc{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.cti-m{flex:1;min-width:0;text-align:start;display:flex;flex-direction:column;gap:4px}
+.cti-t{font-weight:700;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.cti-s{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+.ctsg{display:inline-flex;gap:2px}
+.ctsg i{width:12px;height:4px;border-radius:3px;background:var(--soft);display:block}
+.ctsg i.d{background:var(--accent)}
+.ctem{text-align:center;color:var(--muted);padding:30px 0;font-size:13px}
+@keyframes ctup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ctpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes ctfill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ctring{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--o)}}
+.page.enter .rr{animation:ctring 1.2s cubic-bezier(.3,1.2,.4,1) both}
+.page.enter .ctd{animation:ctpop .38s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--n)*14ms + 60ms)}
+.page.enter .cty{animation:ctup .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*45ms)}
+.page.enter .cti{animation:ctup .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*40ms)}
+.page.enter .ctsteps .d i,.page.enter .ctbar i{transform-origin:left;animation:ctfill .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.page.enter .ctf,.page.enter .ctdh{animation:ctup .45s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.cts>i,.rr,.ctd,.cty,.cti,.ctsteps i,.ctbar i,.ctf,.ctdh,.ctnote i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1542,10 +1598,10 @@ const monthName=d=>parse(d).toLocaleDateString(LOC,{month:'long'});
 const monthsOfYear=y=>[...Array(12)].map((_,m)=>daysBetween(new Date(y,m,1),new Date(y,m+1,0)));
 
 const PR=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['study','الدراسة'],['social','السوشل']];
+const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['study','الدراسة'],['social','Social']];
 
 let data={prayers:{},habit:{},notes:{},docs:[],days:{},hnotes:{},hgoal:0,quran:{},hcol:'#4FC48B',hbad:'#F2726C'};
-let ui={tab:'home',period:'day',anchor:today(),modal:null,confirm:null,focus:null,editing:null,anim:false,pop:null};
+let ui={tab:'home',period:'day',anchor:today(),modal:null,confirm:null,focus:null,editing:null,anim:false,pop:null,sot:'ct'};
 try{const lt=localStorage.getItem('hayati-tab');if(lt&&TABS.some(t=>t[0]===lt))ui.tab=lt}catch(e){}
 let storageOk=true;
 
@@ -2136,8 +2192,8 @@ function soSpark(p){
   return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" style="stroke:${SPC[p]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function viewSocial(){
-  const t=ui.sot||'gr';
-  return`<div class="soc"><div class="seg">${[['gr','النمو'],['ct','المحتوى'],['ln','الربط']].map(([k,n])=>`<button data-act="sosub" data-v="${k}" class="${t===k?'on':''}">${n}</button>`).join('')}</div>${t==='gr'?soGrowth():t==='ct'?soPage():soLink()}</div>`;
+  const t=ui.sot||'ct';
+  return`<div class="soc"><div class="seg">${[['ct','Content'],['gr','Growth'],['ln','Link']].map(([k,n])=>`<button data-act="sosub" data-v="${k}" class="${t===k?'on':''}">${n}</button>`).join('')}</div>${t==='gr'?soGrowth():t==='ct'?soPage():soLink()}</div>`;
 }
 function soGrowth(){
   const S=data.soc,have=SP.some(([p])=>soLast(p)!==null);
@@ -2170,27 +2226,35 @@ function parseGoal(s){
 const fmtK=n=>n>=1000?(Math.round(n/100)/10).toString().replace(/\.0$/,'')+'K':String(n);
 function soTracker(){
   const S=data.soc,t=today(),set=new Set([...S.vids.map(v=>v.d),...Object.keys(S.vday)].filter(soEff));
-  const act=ctActSet(),total=set.size,goal=S.vgoal>0?S.vgoal:100,pct=Math.min(1,total/goal),cur=soStreak(set),td=set.has(t);
+  const total=set.size,goal=S.vgoal>0?S.vgoal:100,pct=Math.min(1,total/goal),cur=soStreak(set),td=set.has(t);
   const nowK=t.slice(0,7),nDone=[...set].filter(d=>d.slice(0,7)===nowK).length;
   const C=289.03,off=(C*(1-pct)).toFixed(2),deg=Math.round(pct*360);
-  const days=[6,5,4,3,2,1,0].map((k,i)=>{const d=fmt(addDays(parse(t),-k)),ok=set.has(d),ac=!ok&&act.has(d);
-    return`<div class="vk-d ${ok?'ok':''} ${ac?'ac':''} ${k===0?'td':''}" style="--i:${i}"><i>${ok?'✓':ac?'•':''}</i><span>${parse(d).toLocaleDateString(LOC,{weekday:'short'})}</span></div>`}).join('');
+  const days=[6,5,4,3,2,1,0].map((k,i)=>{const d=fmt(addDays(parse(t),-k)),ok=set.has(d);
+    return`<div class="vk-d ${ok?'ok':''} ${k===0?'td':''}" style="--i:${i}"><i>${ok?'✓':''}</i><span>${parse(d).toLocaleDateString(LOC,{weekday:'short'})}</span></div>`}).join('');
   const goalUi=ui.vgedit
     ?`<div class="vk-ed"><input id="vgi" value="${fmtK(goal)}" placeholder="مثال: 1K" autocomplete="off" data-enter="vgsave"><button class="btn" data-act="vgsave">حفظ</button></div><small>اكتب 500 أو 1K أو 2.5K</small>`
     :`<button class="vk-goal" data-act="vgedit">🎯 <span>الهدف</span> <em>${fmtK(goal)}</em></button><small>${total>=goal?'تحقق الهدف 🎉':'متبقي '+nf(goal-total)+' · '+Math.round(pct*100)+'%'}</small>`;
   const hero=`<button class="vtd ${td?'ok':''}" data-act="sovtoday"><i>${td?'✓':'🎬'}</i><div><b>${td?'سويت فيديو اليوم 🔥':'سويت فيديو اليوم؟'}</b><small>${td?'اضغط للتراجع':'اضغط أول ما تخلص'}</small></div></button>`;
-  return`<div class="card vtk"><div class="vk-top"><div class="vk-rw"><svg class="vk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="vk-bg" cx="60" cy="60" r="46"/><circle class="vk-r" cx="60" cy="60" r="46" transform="rotate(-90 60 60)" style="--c:${C};--o:${off}"/><g class="vk-o" style="--deg:${deg}deg"><circle class="vk-hd" cx="60" cy="14" r="4.5"/></g></svg><div class="vk-n"><b data-cnt="${total}">${nf(total)}</b><span>فيديو</span></div></div><div class="vk-side">${goalUi}<div class="vk-st"><span>🔥 ${cur} يوم</span><span>📅 ${nDone} هذا الشهر</span></div></div></div><div class="vk-days">${days}</div><div class="ctlg"><span><i class="p"></i>نشر</span><span><i class="a"></i>خطوة عمل</span></div>${hero}</div>`;
+  return`<div class="card vtk"><div class="vk-top"><div class="vk-rw"><svg class="vk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="vk-bg" cx="60" cy="60" r="46"/><circle class="vk-r" cx="60" cy="60" r="46" transform="rotate(-90 60 60)" style="--c:${C};--o:${off}"/><g class="vk-o" style="--deg:${deg}deg"><circle class="vk-hd" cx="60" cy="14" r="4.5"/></g></svg><div class="vk-n"><b data-cnt="${total}">${nf(total)}</b><span>فيديو</span></div></div><div class="vk-side">${goalUi}<div class="vk-st"><span>🔥 ${cur} يوم</span><span>📅 ${nDone} هذا الشهر</span></div></div></div><div class="vk-days">${days}</div>${hero}</div>`;
 }
 
-/* ===== content hub v6: today · ideas · pipeline · notes ===== */
-const CTS=[['td','اليوم'],['id','الأفكار'],['pr','الإنتاج'],['nt','ملاحظات']];
-const CTST=['فكرة','سكربت جاهز','تم التصوير','جاهز للنشر','منشور'];
-const CTSH=['فكرة','سكربت','مصوّر','جاهز','منشور'];
-const CTSTEP=['السكربت','التصوير','المونتاج','النشر'];
-const CTNEXT=['✍️ كتبت السكربت','🎥 صوّرت','✂️ خلّصت المونتاج','🚀 نشرت'];
+/* ===== content hub v7: compact · English · day/month/year ===== */
+const CTL='en-US';
+const CTSUB=[['tr','Track'],['id','Ideas'],['nt','Notes']];
+const CTPER=[['d','Day'],['m','Month'],['y','Year']];
+const CTST=['Idea','Script','Filmed','Edited','Posted'];
+const CTNX=['Script done','Filmed','Edited','Posted'];
+const CTSS=['Script','Film','Edit','Post'];
 function soAct(d){const A=data.soc.act;A[d]=(A[d]||0)+1}
 function ctPubSet(){const S=data.soc;return new Set([...S.vids.map(v=>v.d),...Object.keys(S.vday)].filter(soEff))}
 function ctActSet(){const s=ctPubSet();Object.keys(data.soc.act).forEach(k=>s.add(k));return s}
+function ctSt(d){const S=data.soc;return soEff(d)?'p':S.vday[d]===2?'m':S.act[d]?'w':''}
+function ctSetDay(d,st){
+  const S=data.soc;
+  if(st==='ok')S.vday[d]=1;else if(st==='ms')S.vday[d]=2;
+  else{delete S.vday[d];S.vids.forEach(v=>{if(v.d===d){v.ok=false;v.done=0}});S.vids=S.vids.filter(v=>!(v.d===d&&!v.h&&!v.s&&!v.c))}
+  save();
+}
 function ctFocus(){
   const S=data.soc,I=S.ideas;
   const x=I.find(y=>y.id===S.focus&&y.st<4);if(x)return x;
@@ -2200,79 +2264,111 @@ function ctFocus(){
 function ctNudge(act,t){
   if(act.has(t))return null;
   let last='';act.forEach(d=>{if(d<t&&d>last)last=d});
-  if(!last)return{c:'',m:'ابدأ بأصغر خطوة ممكنة: اكتب فكرة واحدة (30 ثانية). هذا يُحسب يوماً كاملاً.'};
+  if(!last)return{c:'',m:'Start tiny: one idea counts as a full day.'};
   const gap=Math.round((parse(t)-parse(last))/864e5);
-  if(gap<=1)return{c:'',m:'سلسلتك حيّة 🔥 أي خطوة صغيرة اليوم تحفظها. لا تحتاج فيديو كاملاً.'};
-  if(gap===2)return{c:'warn',m:'فاتك أمس. القاعدة الذهبية: لا تفوّت يومين متتاليين. خطوة واحدة اليوم ترجعك للمسار.'};
-  return{c:'warn',m:'انقطعت '+(gap-1)+' أيام، وهذا يحصل للجميع. لا تعوّض ما فات: ابدأ بأصغر خطوة اليوم (فكرة أو 10 دقائق).'};
+  if(gap<=1)return{c:'',m:'Keep the chain alive. Any small step counts.'};
+  if(gap===2)return{c:'warn',m:'Missed yesterday. Never miss twice.'};
+  return{c:'warn',m:(gap-1)+' days off. Restart with one small step.'};
 }
 const ctMS=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function ctMission(act,t){
-  const S=data.soc,f=ctFocus(),pool=S.ideas.filter(x=>x.st===0).length,on=act.has(t),ng=ctNudge(act,t);
+function ctSeg(id,items,cur,act,cls){
+  const ix=Math.max(0,items.findIndex(x=>x[0]===cur)),M=ui._sg||(ui._sg={}),from=M[id]===undefined?ix:M[id];M[id]=ix;
+  return`<div class="cts ${cls||''}" style="--n:${items.length};--f:${from};--t:${ix}"><i></i>${items.map(([k,n,b])=>`<button data-act="${act}" data-v="${k}" class="${k===cur?'on':''}">${n}${b?`<em>${b}</em>`:''}</button>`).join('')}</div>`;
+}
+function ctNav(title,sub,next){
+  return`<div class="ctnv"><button data-act="ctnav" data-v="-1" aria-label="Previous">‹</button><button class="ctnl" data-act="cttoday"><b>${title}</b><small>${sub}</small></button><button data-act="ctnav" data-v="1" ${next?'':'disabled'} aria-label="Next">›</button></div>`;
+}
+function ctRing(total,goal){
+  const C=226.19,pct=Math.min(1,total/goal),off=(C*(1-pct)).toFixed(2);
+  return`<div class="ctrw"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="rb" cx="42" cy="42" r="36"/><circle class="rr" cx="42" cy="42" r="36" transform="rotate(-90 42 42)" style="--c:${C};--o:${off}"/></svg><div class="rn"><b>${total}</b><span>of ${fmtK(goal)}</span></div></div>`;
+}
+function ctFocusCard(){
+  const S=data.soc,f=ctFocus(),pool=S.ideas.filter(x=>x.st===0).length;
   const spr=ui.spr&&ui.spr>Date.now()?ui.spr:0,left=spr?Math.max(0,Math.round((spr-Date.now())/1000)):0;
+  const timer=spr
+    ?`<span class="spt"><span class="spr-t">${ctMS(left)}</span><button data-act="ctsprintx" aria-label="Cancel">✕</button></span>`
+    :`<button class="spb ${ui.sprDone?'ok':''}" data-act="ctsprint">${ui.sprDone?'✓ counted · +10 min':'⏱ 10 min'}</button>`;
   let body;
   if(f){
-    const dots=CTSTEP.map((n,i)=>`<span class="${i<f.st?'d':i===f.st?'n':''}">${n}</span>`).join('');
-    body=`<div class="ctf-t">${esc(f.t)}</div><div class="ctdots">${dots}</div><button class="btn ctgo" data-act="ctgo" data-id="${f.id}">${CTNEXT[f.st]}</button><div class="ctrow2">${pool?`<button class="btn ghost" data-act="ctpick">🎲 غيّر الفكرة</button>`:''}<button class="btn ghost" data-act="ctedit" data-id="${f.id}">📝 التفاصيل</button></div>`;
+    body=`<div class="ctf-t">${esc(f.t)}</div><div class="ctsteps">${CTSS.map((n,i)=>`<span class="${i<f.st?'d':i===f.st?'n':''}" style="--n:${i}"><i></i>${n}</span>`).join('')}</div><div class="ctfa"><button class="btn ctgo" data-act="ctgo" data-id="${f.id}">${CTNX[f.st]} ✓</button>${pool?`<button class="ctic" data-act="ctpick" aria-label="Random idea">🎲</button>`:''}</div>`;
   }else if(pool){
-    body=`<p class="muted" style="margin:0 0 10px">لا تفكّر ماذا تصوّر. دع التطبيق يختار لك.</p><button class="btn ctgo" data-act="ctpick">🎲 اسحب لي فكرة وابدأ</button><button class="link" data-act="ctsub" data-v="id">أو اختر من أفكارك (${pool})</button>`;
+    body=`<button class="btn ctgo" data-act="ctpick">🎲 Pick an idea</button>`;
   }else{
-    body=`<p class="muted" style="margin:0 0 8px">ما عندك أفكار بعد. اكتب أول فكرة، أي فكرة حتى لو ناقصة:</p><div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="فكرة فيديو…" autocomplete="off"><button class="btn" data-act="ctadd">+</button></div>`;
+    body=`<div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="Write one idea…" autocomplete="off"><button class="btn ctplus" data-act="ctadd" aria-label="Add">+</button></div>`;
   }
-  const sp=spr
-    ?`<div class="spr"><span class="spr-t">${ctMS(left)}</span><small>اشتغل الآن ولا تحكم على النتيجة. فقط ابدأ.</small><button class="link" data-act="ctsprintx">إلغاء</button></div>`
-    :ui.sprDone
-      ?`<div class="spr ok"><b>🎉 أحسنت! 10 دقائق = يوم محسوب</b><small>كمّل إن أحببت أو توقف مرتاحاً، الاثنان مقبولان.</small><div class="ctrow2"><button class="btn" data-act="ctsprint">+10 دقائق</button><button class="btn ghost" data-act="ctsprintok">تم</button></div></div>`
-      :`<button class="sprgo" data-act="ctsprint"><i>⏱</i><div><b>ابدأ 10 دقائق فقط</b><small>أصعب جزء هو البداية، وبعدها قرّر.</small></div></button>`;
-  return`<div class="card ctm"><div class="ctm-h"><b>🎯 مهمّة اليوم</b><span class="ctm-s ${on?'ok':''}">${on?'✓ يومك محسوب':'لم يُحسب بعد'}</span></div>${ng?`<div class="ctnudge ${ng.c}">${ng.m}</div>`:''}${body}${sp}</div>`;
+  return`<div class="card ctf"><div class="ctf-h"><b>Focus</b>${timer}</div>${body}</div>`;
 }
-function ctToday(){
-  const S=data.soc,t=today(),act=ctActSet(),pub=ctPubSet();
+function ctDay(act,pub){
+  const S=data.soc,t=today(),d=ui.cta||t,st=ctSt(d),isT=d===t,dt=parse(d),n=S.act[d]||0;
+  const total=pub.size,goal=S.vgoal>0?S.vgoal:100;
+  const head=`<div class="card ctdh">${ctRing(total,goal)}<div class="ctdi">${ctNav(dt.toLocaleDateString(CTL,{weekday:'long'}),isT?'Today · '+dt.toLocaleDateString(CTL,{day:'numeric',month:'short'}):dt.toLocaleDateString(CTL,{day:'numeric',month:'short',year:'numeric'}),d<t)}<div class="ctpills"><button class="ctp1 ${st==='p'?'on p':''}" data-act="ctday" data-v="ok">✓ Posted</button><button class="ctp1 ${st==='m'?'on m':''}" data-act="ctday" data-v="ms">✕ Missed</button></div></div></div>`;
   const stA=soStreak(act),stP=soStreak(pub),stock=S.ideas.filter(x=>x.st===3).length;
-  const stats=`<div class="vs3"><div style="--i:0"><b style="color:var(--accent)">${stA}</b><span>⚡ سلسلة نشاط</span></div><div style="--i:1"><b>${stP}</b><span>🔥 سلسلة نشر</span></div><div style="--i:2"><b${stock?' style="color:var(--good)"':''}>${stock}</b><span>📦 جاهز للنشر</span></div></div>`;
-  return ctMission(act,t)+stats+`<p class="muted ctrule">القاعدة الذهبية: أي خطوة (فكرة، سكربت، 10 دقائق…) تحفظ سلسلة النشاط، والنشر يحفظ سلسلة النشر. لا تفوّت يومين متتاليين.</p>`+soTracker();
+  const goalUi=ui.vgedit
+    ?`<span class="ctge"><input id="vgi" value="${fmtK(goal)}" placeholder="1K" autocomplete="off" data-enter="vgsave"><button data-act="vgsave" aria-label="Save">✓</button></span>`
+    :`<button data-act="vgedit">🎯 <b>${fmtK(goal)}</b> goal</button>`;
+  const chips=`<div class="ctch"><span>🔥 <b>${stP}</b> streak</span><span>⚡ <b>${stA}</b> active</span><span>📦 <b>${stock}</b> ready</span>${goalUi}</div>`;
+  const ng=isT?ctNudge(act,t):null;
+  let extra='';
+  if(isT)extra=(ng?`<p class="ctnote ${ng.c}"><i></i>${ng.m}</p>`:'')+ctFocusCard();
+  else{
+    const L=S.vids.filter(v=>v.d===d&&v.ok&&v.s).map(v=>String(v.s).split('\n')[0].slice(0,80));
+    if(L.length||n)extra=`<div class="card ctdl"><div class="ctf-h"><b>That day</b><span class="muted">${n?n+(n===1?' step':' steps'):''}</span></div>${L.map(x=>`<div class="ctdr"><i></i>${esc(x)}</div>`).join('')}</div>`;
+  }
+  return head+chips+extra;
+}
+function ctLegend(){return`<div class="ctlg"><span><i class="p"></i>Posted</span><span><i class="w"></i>Worked</span><span><i class="m"></i>Missed</span></div>`}
+function ctMonth(){
+  const t=today(),a=parse(ui.cta||t),y=a.getFullYear(),m=a.getMonth(),days=daysBetween(new Date(y,m,1),new Date(y,m+1,0));
+  const mk=fmt(a).slice(0,7),st=days.map(ctSt),ps=st.filter(x=>x==='p').length,ac=st.filter(x=>x==='p'||x==='w').length,lead=parse(days[0]).getDay();
+  const heads=['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<div class="ctwd">${x}</div>`).join('');
+  const cells=days.map((d,i)=>`<button class="ctd ${st[i]} ${d===t?'td':''}" style="--n:${i}" data-act="ctcell" data-d="${d}" ${d>t?'disabled':''}>${+d.slice(8)}</button>`).join('');
+  return`<div class="card">${ctNav(a.toLocaleDateString(CTL,{month:'long',year:'numeric'}),ps+' posted · '+ac+' active',mk<t.slice(0,7))}<div class="ctbar"><i style="width:${ps/days.length*100}%"></i></div><div class="ctcal">${heads}${'<span></span>'.repeat(lead)}${cells}</div>${ctLegend()}</div>`;
+}
+function ctYear(){
+  const t=today(),y=parse(ui.cta||t).getFullYear(),nowK=t.slice(0,7);let tp=0,ta=0;
+  const tiles=[...Array(12).keys()].map(m=>{
+    const days=daysBetween(new Date(y,m,1),new Date(y,m+1,0)),k=y+'-'+String(m+1).padStart(2,'0'),st=days.map(ctSt),p=st.filter(x=>x==='p').length;
+    tp+=p;ta+=st.filter(x=>x==='p'||x==='w').length;
+    const lead=parse(days[0]).getDay(),fu=k>nowK;
+    return`<button class="cty ${k===nowK?'cur':''}" style="--n:${m}" data-act="ctmon" data-k="${k}" ${fu?'disabled':''}><b>${new Date(y,m,1).toLocaleDateString(CTL,{month:'short'})}<small>${p||''}</small></b><div class="ctg7">${'<i class="e"></i>'.repeat(lead)}${days.map((d,i)=>`<i class="${st[i]} ${d===t?'td':''}"></i>`).join('')}</div></button>`;
+  }).join('');
+  return`<div class="card">${ctNav(String(y),tp+' posted · '+ta+' active',y<new Date().getFullYear())}<div class="cty3">${tiles}</div>${ctLegend()}</div>`;
+}
+function ctTrack(){
+  const per=ui.ctp==='m'||ui.ctp==='y'?ui.ctp:'d',act=ctActSet(),pub=ctPubSet();
+  return ctSeg('per',CTPER,per,'ctper','sm')+(per==='d'?ctDay(act,pub):per==='m'?ctMonth():ctYear());
 }
 function ctIdeas(){
-  const S=data.soc,f=ui.ctf==='star'?'star':'all',all=S.ideas.filter(x=>x.st===0),n=all.length,ns=all.filter(x=>x.star).length,inpr=S.ideas.filter(x=>x.st>=1&&x.st<4).length;
-  const list=[...(f==='star'?all.filter(x=>x.star):all)].sort((a,b)=>(b.star-a.star)||(b.c-a.c));
-  const fc=ctFocus(),fid=fc?fc.id:'';
-  const rows=list.map(x=>`<div class="cti ${x.id===fid?'fc':''}"><button class="cti-t" data-act="ctedit" data-id="${x.id}"><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n.split('\n')[0].slice(0,70))}</small>`:''}</button><button class="cti-s ${x.star?'on':''}" data-act="ctstar" data-id="${x.id}" aria-label="مفضّلة">${x.star?'★':'☆'}</button>${x.id===fid?'<span class="cti-now">الآن</span>':`<button class="cti-g" data-act="ctfocus" data-id="${x.id}">ابدأ</button>`}</div>`).join('');
-  const flt=`<div class="ctfl"><button class="${f==='all'?'on':''}" data-act="ctflt" data-v="all">الكل ${n}</button><button class="${f==='star'?'on':''}" data-act="ctflt" data-v="star">★ المفضّلة ${ns}</button>${inpr?`<button data-act="ctsub" data-v="pr">قيد الإنتاج ${inpr} ›</button>`:''}</div>`;
-  return`<div class="card"><div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="فكرة فيديو… اكتبها قبل أن تنساها" autocomplete="off"><button class="btn" data-act="ctadd">+</button></div>${n?`<button class="btn ghost ctpk" data-act="ctpick">🎲 اسحب لي فكرة</button>`:''}${n<5?`<p class="muted ctip">💡 خزّن 10 أفكار على الأقل، حتى لا يوقفك سؤال «ماذا أصوّر اليوم؟».</p>`:''}</div>${flt}<div class="card ctl">${rows||empty(f==='star'?'لا توجد أفكار مفضّلة':'لا توجد أفكار بعد.<br>اكتب أول فكرة، فهي أسهل خطوة في يومك.')}</div>`;
-}
-function ctPipe(){
-  const S=data.soc,I=S.ideas,cnt=[0,1,2,3,4].map(i=>I.filter(x=>x.st===i).length);
-  const ov=`<div class="card ctpl">${CTSH.map((n,i)=>`<div class="${i===3&&cnt[3]?'g':''}"><b>${cnt[i]}</b><span>${n}</span></div>`).join('')}</div>`;
-  const grp=[3,2,1].map(st=>{const L=I.filter(x=>x.st===st);if(!L.length)return'';
-    return`<div class="card ctg"><div class="ctg-h"><b>${st===3?'📦 ':''}${CTST[st]}</b><span class="muted">${L.length}</span></div>${L.map(x=>`<div class="ctp"><button class="ctp-t" data-act="ctedit" data-id="${x.id}">${esc(x.t)}</button><div class="ctp-a"><button class="btn ctp-g" data-act="ctgo" data-id="${x.id}">${CTNEXT[st]}</button><button class="btn ghost ctp-b" data-act="ctback" data-id="${x.id}" aria-label="تراجع خطوة">↩</button></div></div>`).join('')}</div>`}).join('');
-  const none=cnt[1]+cnt[2]+cnt[3]===0?`<div class="card">${empty('لا شيء قيد الإنتاج الآن.<br>افتح «الأفكار» واضغط «ابدأ» على أي فكرة.')}<button class="btn addb" data-act="ctsub" data-v="id">اذهب للأفكار</button></div>`:'';
-  const tip=cnt[3]<2?`<p class="muted ctip">📦 هدفك: 2–3 فيديوهات جاهزة دائماً. صوّر أكثر من فيديو في جلسة واحدة، فهذا ما يحميك في الأيام الثقيلة.</p>`:'';
-  const pubs=I.filter(x=>x.st===4).sort((a,b)=>(b.pd||'').localeCompare(a.pd||'')).slice(0,8);
-  const pl=pubs.length?`<div class="card"><div class="ctg-h"><b>✅ منشور</b><span class="muted">${cnt[4]}</span></div>${pubs.map(x=>`<button class="ctdn" data-act="ctedit" data-id="${x.id}"><span>${esc(x.t)}</span><small>${x.pd?parse(x.pd).toLocaleDateString(LOC,{day:'numeric',month:'short'}):''}</small></button>`).join('')}</div>`:'';
-  return ov+grp+none+tip+pl;
+  const S=data.soc,I=S.ideas,f=ui.ctf||'all',fid=(ctFocus()||{}).id;
+  const cnt=k=>k==='all'?I.filter(x=>x.st<4).length:k==='star'?I.filter(x=>x.star&&x.st<4).length:I.filter(x=>x.st===+k).length;
+  const FL=[['all','All'],['0','Idea'],['1','Script'],['2','Filmed'],['3','Edited'],['4','Posted'],['star','★']];
+  let L=I.filter(x=>f==='all'?x.st<4:f==='star'?x.star&&x.st<4:x.st===+f);
+  L=[...L].sort(f==='4'?(a,b)=>(b.pd||'').localeCompare(a.pd||''):(a,b)=>(b.star-a.star)||(b.st-a.st)||(b.c-a.c));
+  const rows=L.map((x,i)=>`<div class="cti ${x.id===fid?'fc':''}" style="--n:${i}"><button class="cti-m" data-act="ctedit" data-id="${x.id}"><span class="cti-t">${esc(x.t)}</span><span class="cti-s">${x.st===4?(x.pd?parse(x.pd).toLocaleDateString(CTL,{day:'numeric',month:'short'}):'Posted'):`<span class="ctsg">${[0,1,2,3].map(j=>`<i class="${j<x.st?'d':''}"></i>`).join('')}</span>${CTST[x.st]} · next: ${CTSS[x.st]}`}</span></button><button class="ctic star ${x.star?'on':''}" data-act="ctstar" data-id="${x.id}" aria-label="Favorite">${x.star?'★':'☆'}</button>${x.st<4?`<button class="ctic ${x.id===fid?'on':''}" data-act="ctfocus" data-id="${x.id}" aria-label="Set as focus">◎</button><button class="ctic go" data-act="ctgo" data-id="${x.id}" aria-label="${CTNX[x.st]}">›</button>`:''}</div>`).join('');
+  return`<div class="ctadd"><input id="ctin" dir="auto" data-enter="ctadd" placeholder="New idea…" autocomplete="off"><button class="ctic" data-act="ctpick" aria-label="Random idea">🎲</button><button class="btn ctplus" data-act="ctadd" aria-label="Add">+</button></div><div class="ctfl">${FL.map(([k,n])=>{const c=cnt(k);return`<button class="${f===k?'on':''}" data-act="ctflt" data-v="${k}">${n}${c&&k!=='star'?`<em>${c}</em>`:''}</button>`}).join('')}</div>${rows||'<div class="ctem">Nothing here yet</div>'}`;
 }
 function soPage(){
-  const s=CTS.some(x=>x[0]===ui.cts)?ui.cts:'td',I=data.soc.ideas;
-  const bd={id:I.filter(x=>x.st===0).length,pr:I.filter(x=>x.st>=1&&x.st<4).length};
-  const nav=`<div class="seg ctn">${CTS.map(([k,n])=>`<button data-act="ctsub" data-v="${k}" class="${s===k?'on':''}">${n}${bd[k]?`<em>${bd[k]}</em>`:''}</button>`).join('')}</div>`;
-  const v=s==='td'?ctToday():s==='id'?ctIdeas():s==='pr'?ctPipe():`<div class="edroot vid">${toolsBar()}<div class="ed-blocks"></div><div class="ed-tail" style="min-height:62vh"></div><div class="slash" hidden></div></div>`;
-  return nav+v;
+  const s=CTSUB.some(x=>x[0]===ui.cts)?ui.cts:'tr',n=data.soc.ideas.filter(x=>x.st<4).length;
+  const nav=ctSeg('sub',CTSUB.map(x=>x[0]==='id'&&n?[x[0],x[1],n]:x),s,'ctsub');
+  if(s==='nt')return`<div class="cth" dir="ltr">${nav}</div><div class="edroot vid">${toolsBar()}<div class="ed-blocks"></div><div class="ed-tail" style="min-height:62vh"></div><div class="slash" hidden></div></div>`;
+  return`<div class="cth" dir="ltr">${nav}${s==='tr'?ctTrack():ctIdeas()}</div>`;
 }
+function ctSaveFields(x){const a=$('#cit'),b=$('#cin'),c=$('#cis');if(a&&a.value.trim())x.t=a.value.trim();if(b)x.n=b.value.trim();if(c)x.star=c.checked}
 function ideaModal(){
   const x=data.soc.ideas.find(y=>y.id===ui.cid);if(!x)return'';
-  return`<div class="ov" data-act="ovclose"><div class="sheet pm" role="dialog" aria-modal="true"><h3>${x.st===4?'فيديو منشور':'تفاصيل الفكرة'}</h3>
-<label class="fl">العنوان</label><input id="cit" dir="auto" value="${esc(x.t)}" autocomplete="off">
-<label class="fl">الهوك / السكربت / ملاحظات</label><textarea id="cin" dir="auto" class="pmt" placeholder="الهوك، النقاط الرئيسية، الـ CTA…">${esc(x.n)}</textarea>
-<label class="pmk"><input id="cis" type="checkbox" ${x.star?'checked':''}> ★ مفضّلة</label>
-<div class="err" id="err"></div><div class="acts"><button class="btn" data-act="ctsave">حفظ</button><button class="btn ghost" data-act="ctdel">حذف</button><button class="btn ghost" data-act="close">إغلاق</button></div></div></div>`;
+  return`<div class="ov" data-act="ovclose"><div class="sheet pm" dir="ltr" role="dialog" aria-modal="true"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${x.st===4?'Posted video':'Edit idea'} <small class="muted">· ${CTST[x.st]}</small></span><button class="ctic" data-act="close" aria-label="Close">✕</button></h3>
+<label class="fl">Title</label><input id="cit" dir="auto" value="${esc(x.t)}" autocomplete="off">
+<label class="fl">Hook / script / notes</label><textarea id="cin" dir="auto" class="pmt" placeholder="Hook, key points, CTA…">${esc(x.n)}</textarea>
+<label class="pmk"><input id="cis" type="checkbox" ${x.star?'checked':''}> ★ Favorite</label>
+<div class="err" id="err"></div><div class="acts"><button class="btn" data-act="ctsave">Save</button>${x.st>0&&x.st<4?'<button class="btn ghost" data-act="ctback">↩ Back a step</button>':''}<button class="btn ghost" data-act="ctdel">Delete</button></div></div></div>`;
 }
 function ctSprintTick(){
   if(!ui.spr)return;
   const left=Math.max(0,Math.round((ui.spr-Date.now())/1000)),el=document.querySelector('.spr-t');
   if(left>0){if(el)el.textContent=ctMS(left);return}
   ui.spr=0;ui.sprDone=true;soAct(today());save();hVib([200,100,200,100,300]);
-  hToast('⏱ انتهت 10 دقائق، يومك محسوب ✓');
-  if(ui.tab==='social'&&ui.sot==='ct'&&(ui.cts||'td')==='td'&&!ui.modal)render();
+  hToast('⏱ 10 minutes done. Today is counted ✓');
+  if(ui.tab==='social'&&ui.sot==='ct'&&(ui.cts||'tr')==='tr'&&(ui.ctp||'d')==='d'&&!ui.modal)render();
 }
 setInterval(ctSprintTick,1000);
 function mountVid(){const root=document.querySelector('.edroot.vid');if(!root)return;const P=()=>data.soc.page&&Array.isArray(data.soc.page.blocks)?data.soc.page:(data.soc.page={title:'',blocks:[],updated:0});mountEditor(root,P,P)}
@@ -3512,18 +3608,35 @@ function handle(a,D){
     case 'sltg':data.sleep.tg=Math.min(14,Math.max(4,Math.round((slTg()+ +D.v)*2)/2));save();hVib(6);break;
     case 'slmonth':{const a=parse(ui.slm||today());a.setDate(1);a.setMonth(a.getMonth()+(+D.v));ui.slm=fmt(a);ui.sms=+D.v>0?1:-1;ui.slw=true;hVib(8);break}
     case 'sltoday':ui.slm=today();ui.sms=0;ui.slw=true;break;
-    case 'ctsub':ui.cts=D.v;window.scrollTo(0,0);break;
-    case 'ctflt':ui.ctf=D.v==='star'?'star':'all';break;
+    case 'ctsub':ui.cts=D.v;break;
+    case 'ctper':ui.ctp=D.v;if(D.v==='d')ui.cta=today();break;
+    case 'cttoday':ui.cta=today();break;
+    case 'ctnav':{const p=ui.ctp||'d',a=parse(ui.cta||today()),n=+D.v;
+      if(p==='d')a.setDate(a.getDate()+n);else if(p==='m'){a.setDate(1);a.setMonth(a.getMonth()+n)}else{a.setDate(1);a.setFullYear(a.getFullYear()+n)}
+      const t=today(),r=fmt(a);ui.cta=r>t?t:r;hVib(6);break}
+    case 'ctmon':ui.ctp='m';ui.cta=D.k+'-01';break;
+    case 'ctcell':{const d=D.d,S=data.soc;if(d>today())return false;
+      const cur=soEff(d)?'ok':S.vday[d]===2?'ms':'no';
+      ctSetDay(d,cur==='no'?'ok':cur==='ok'?'ms':'no');
+      ui.pop='.ctd[data-d="'+d+'"]';hVib(8);
+      if(cur==='no'&&d===today())ui.burst={sel:'.ctd.td',big:true,msg:'🎉 Posted! Chain +1'};
+      break}
+    case 'ctday':{const d=ui.cta||today(),S=data.soc;if(d>today())return false;
+      const cur=soEff(d)?'ok':S.vday[d]===2?'ms':'no',nx=cur===D.v?'no':D.v;
+      ctSetDay(d,nx);hVib(nx==='ok'?[20,40,20]:8);
+      if(nx==='ok'&&d===today())ui.burst={sel:'.ctrw',big:true,msg:'🎉 Posted! Chain +1'};
+      break}
+    case 'ctflt':ui.ctf=D.v;break;
     case 'ctadd':{const el=$('#ctin'),tx=el?el.value.trim():'';
       ui.focus='#ctin';if(!tx)break;
       data.soc.ideas.unshift({id:uid(),t:tx,n:'',st:0,star:false,c:Date.now(),pd:''});
-      soAct(today());save();hVib(10);hToast('💡 حُفظت الفكرة');break}
+      soAct(today());save();hVib(10);hToast('💡 Idea saved');break}
     case 'ctstar':{const x=data.soc.ideas.find(y=>y.id===D.id);if(x){x.star=!x.star;save();hVib(6)}break}
-    case 'ctfocus':data.soc.focus=D.id;ui.cts='td';save();hVib(10);window.scrollTo(0,0);break;
+    case 'ctfocus':data.soc.focus=D.id;ui.cts='tr';ui.ctp='d';ui.cta=today();save();hVib(10);window.scrollTo(0,0);break;
     case 'ctpick':{const S=data.soc,pool=S.ideas.filter(x=>x.st===0),fav=pool.filter(x=>x.star),src=fav.length?fav:pool;
       if(!src.length){ui.cts='id';ui.focus='#ctin';break}
       const c=src.length>1?src.filter(x=>x.id!==S.focus):src,x=c[Math.floor(Math.random()*c.length)];
-      S.focus=x.id;ui.cts='td';save();hVib([10,30,10]);window.scrollTo(0,0);break}
+      S.focus=x.id;ui.cts='tr';ui.ctp='d';ui.cta=today();save();hVib([10,30,10]);window.scrollTo(0,0);break}
     case 'ctgo':{const S=data.soc,x=S.ideas.find(y=>y.id===D.id);if(!x||x.st>=4)break;
       const t=today();x.st++;soAct(t);
       if(x.st===4){
@@ -3531,21 +3644,19 @@ function handle(a,D){
         const g=S.vids.find(v=>v.d===t&&!v.ok);
         if(g){g.ok=true;g.done=Date.now();if(!g.s)g.s=x.t}else S.vids.push({id:uid(),d:t,h:'',s:x.t,c:'',ok:true,done:Date.now()});
         if(S.focus===x.id)S.focus='';
-        ui.burst={sel:'.ctm,.ctpl',big:true,msg:'🎉 نُشر! سلسلتك تكبر'};hVib([20,40,20]);
-      }else{S.focus=x.id;ui.burst={sel:'.ctgo,.ctpl'};hVib(12)}
+        ui.burst={sel:'.ctgo,.cti',big:true,msg:'🎉 Posted! Chain +1'};hVib([20,40,20]);
+      }else{S.focus=x.id;ui.burst={sel:'.ctgo,.cti'};hVib(12)}
       save();break}
-    case 'ctback':{const x=data.soc.ideas.find(y=>y.id===D.id);if(x&&x.st>0&&x.st<4){x.st--;save();hVib(8)}break}
+    case 'ctback':{const x=data.soc.ideas.find(y=>y.id===ui.cid);if(x){ctSaveFields(x);if(x.st>0&&x.st<4)x.st--}
+      ui.modal=null;save();hVib(8);break}
     case 'ctedit':ui.modal='idea';ui.cid=D.id;break;
     case 'ctsave':{const x=data.soc.ideas.find(y=>y.id===ui.cid);if(!x){ui.modal=null;break}
-      const tx=($('#cit')||{value:''}).value.trim();
-      if(!tx){const E=$('#err');if(E)E.textContent='اكتب عنوان الفكرة.';return false}
-      x.t=tx;x.n=($('#cin')||{value:''}).value.trim();x.star=!!($('#cis')&&$('#cis').checked);
-      ui.modal=null;save();hVib(10);break}
-    case 'ctdel':{if(!confirm('حذف هذه الفكرة؟'))return false;const S=data.soc;
+      if(!($('#cit')||{value:''}).value.trim()){const E=$('#err');if(E)E.textContent='Add a title.';return false}
+      ctSaveFields(x);ui.modal=null;save();hVib(10);break}
+    case 'ctdel':{if(!confirm('Delete this idea?'))return false;const S=data.soc;
       S.ideas=S.ideas.filter(y=>y.id!==ui.cid);if(S.focus===ui.cid)S.focus='';ui.modal=null;save();break}
     case 'ctsprint':ui.spr=Date.now()+600000;ui.sprDone=false;hVib(12);break;
     case 'ctsprintx':ui.spr=0;break;
-    case 'ctsprintok':ui.sprDone=false;break;
     case 'sovmk':ui.vmv='z';ui.som=D.k;break;
     case 'sopsv':{const tx=$('#pcn').value.trim(),d=$('#pcd').value;let ok=$('#pck').checked;const E=$('#err');
       if(!d){E.textContent='حدد التاريخ.';return false}
@@ -3600,7 +3711,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;
   const a=t.dataset.act;
   if(a==='ovclose'){if(e.target!==t)return;ui.modal=null;render();return}
-  if(['tab','period','shift','today','openday','openmonth','hshift','stab','hbtab','sday','etab','bfil','sosub','soflt','mtab','mshift'].includes(a))ui.anim=true;
+  if(['tab','period','shift','today','openday','openmonth','hshift','stab','hbtab','sday','etab','bfil','sosub','soflt','mtab','mshift','ctsub','ctper','ctnav','cttoday','ctmon','ctflt'].includes(a))ui.anim=true;
   if(['pset','pcycle','qset','hset','hcycle','abadd','absub','etog'].includes(a))
     ui.pop=`[data-act="${a}"]`+['d','k','v','id','p','n'].filter(x=>t.dataset[x]!==undefined).map(x=>`[data-${x}="${t.dataset[x]}"]`).join('');
   if(handle(a,t.dataset)!==false)render();
