@@ -2636,7 +2636,7 @@ const tbRows=()=>{const o=tbOrder()||tbAll(),hid=tbHid();
 function tbModal(){return`<div class="ov" data-act="ovclose"><div class="sheet tbs" role="dialog" aria-modal="true"><h3>ترتيب الأدوات</h3><p class="muted" style="font-size:13px;margin:4px 0 10px">الأعلى = أول الشريط. ↑ للتقديم و↓ للتأخير، ويمكنك إخفاء ما لا تستعمله.</p><div class="tbl">${tbRows()}</div><div class="acts"><button class="btn" data-act="close">تم</button><button class="btn ghost" data-act="tbrs">الترتيب الافتراضي</button></div></div></div>`}
 const tbRefresh=()=>{const el=document.querySelector('.tbl');if(el)el.innerHTML=tbRows()};
 const HK=['day','week','month'];
-const semKey=()=>ui.tab==='study'&&(ui.st==='s3'||ui.st==='s4')?ui.st:null;
+const semKey=()=>null;
 const DD=()=>{const k=semKey();return k&&data.sem&&data.sem[k]?data.sem[k].days:data.days};
 const dayLines=d=>{const doc=DD()[d];return doc?doc.blocks.filter(b=>b.type!=='divider').map(b=>({t:stripHtml(b.html),c:b.type==='check',x:b.done,n:b.type==='check'?stripHtml(b.note):'',h:/^h\d$/.test(b.type),i:b.type==='bullet'||b.type==='number'})).filter(l=>l.t):[]};
 const dayHas=d=>{const doc=DD()[d];return !!doc&&(!!(doc.title||'').trim()||dayLines(d).length>0)};
@@ -3788,8 +3788,8 @@ const MODS=[['Algorithm',4],['Architecture',3],['POO',4],['M.N',0],['Proba',2],[
 const stType=t=>{t=(t||'').trim();if(!t||t==='/')return'';return/^TD\b/i.test(t)?'td':/^TP\b/i.test(t)?'tp':'cr'};
 const stTag={td:'TD',tp:'TP',cr:'محاضرة'};
 function viewStudy(){
-  const tab=['tt','ex','s3','s4'].includes(ui.st)?ui.st:'tt';
-  return`<div class="study"><div class="seg">${[['tt','الجدول'],['ex','الامتحانات'],['s3','S3'],['s4','S4']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():tab==='ex'?stEX():viewSem(tab)}</div>`;
+  const tab=['tt','ex'].includes(ui.st)?ui.st:'tt';
+  return`<div class="study"><div class="seg">${[['tt','الجدول'],['ex','الامتحانات']].map(([k,n])=>`<button data-act="stab" data-v="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${tab==='tt'?stTT():stEX()}</div>`;
 }
 function stTT(){
   const u=data.uni,td=new Date().getDay(),sd=ui.sd??(td<5?td:0);
@@ -3833,7 +3833,7 @@ function stEX(){
   const hero=x?`<div class="cd" data-cd="${ts}" data-act="exedit"><small>${ts<now?'بدأت الامتحانات':'العد التنازلي'}</small><h3>${esc(x.name||'الامتحانات')}</h3><div class="cdb">${['يوم','ساعة','دقيقة','ثانية'].map(l=>`<div><b>00</b><span>${l}</span></div>`).join('')}</div><small>${dt(x.date)} · ${x.time||''}</small></div>`:`<button class="cd off" data-act="exedit" style="width:100%"><h3>⏳</h3><small>اضغط لتحديد موعد بداية الامتحانات</small></button>`;
   const head=`<tr><th class="shn">#</th>${sh.cols.map((c,i)=>`<th><div class="shh"><input class="shi" data-sh="h" data-c="${i}" value="${esc(c)}" aria-label="عنوان العمود">${sh.cols.length>1?`<button class="shx" data-act="shcdel" data-c="${i}" aria-label="حذف العمود">×</button>`:''}</div></th>`).join('')}<th class="shn"><button class="shp" data-act="shcol" aria-label="إضافة عمود">+</button></th></tr>`;
   const body=sh.rows.map((r,ri)=>`<tr><td class="shn">${ri+1}</td>${r.map((v,ci)=>`<td><input class="shi ${ci===0?'b':''}" data-sh="c" data-r="${ri}" data-c="${ci}" value="${esc(v)}" autocomplete="off"></td>`).join('')}<td class="shn"><button class="shx" data-act="shrdel" data-r="${ri}" aria-label="حذف الصف">×</button></td></tr>`).join('');
-  return hero+`<div class="card shc"><div class="hn-h"><b>جدول الدرجات والملاحظات</b></div><div class="wk-scroll"><table class="shg">${head}${body}</table></div><button class="btn addb" data-act="shrow">+ إضافة صف</button></div>`;
+  return hero;
 }
 function stAB(){
   const u=data.uni,L=u.lim,tot=MODS.reduce((a,[n])=>a+(u.abs[n]||0),0);
@@ -5106,7 +5106,7 @@ function barHtml(){
   if('Notification' in window&&Notification.permission==='default')h+='<button class="tkperm">🔔 فعّل التنبيهات لتصلك حتى لو التطبيق مغلق</button>';
   return h;
 }
-window.tkBanner=()=>`<div id="tkbar" class="tkbar">${barHtml()}</div>`;
+window.tkBanner=()=>'';
 /* ---- alerts ---- */
 const FK='tk-fired',SK='tk-sched';
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify(v))}catch(e){return{}}};
@@ -5159,7 +5159,7 @@ function sheet(blk){
   o.addEventListener('click',e=>{
     const k=e.target.closest('[data-k]')?.dataset.k;
     if(e.target===o||k){
-      if(k==='ok'){const v=o.querySelector('input').value;if(v)blk.dataset.tm=v;else delete blk.dataset.tm}
+      if(k==='ok'){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>tick());const v=o.querySelector('input').value;if(v)blk.dataset.tm=v;else delete blk.dataset.tm}
       if(k==='rm'){if(tkParse(bt?bt.textContent:''))blk.dataset.tm='off';else delete blk.dataset.tm}
       o.remove();
       if(k){try{collect()}catch(err){}tick()}
@@ -5177,6 +5177,33 @@ document.addEventListener('click',e=>{
 let tmr;document.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(tick,500)},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});
 setInterval(tick,15000);setTimeout(tick,1500);
+})();
+</script>
+<script>
+/* keep the typing line below the top toolbar */
+(function(){
+  let t;
+  function fix(){
+    const a=document.activeElement,s=getSelection();
+    if(!a||!a.isContentEditable||!s.rangeCount||!s.isCollapsed)return;
+    let n=s.focusNode;if(n&&n.nodeType!==1)n=n.parentElement;
+    if(!n||!a.contains(n))return;
+    let root=a,bar=null;
+    while(root&&!(bar=root.querySelector('.ed-tools')))root=root.parentElement;
+    if(!bar)return;
+    let r=s.getRangeAt(0).getClientRects()[0];
+    if(!r||!r.height)r=n.getBoundingClientRect();
+    const top=(window.visualViewport?visualViewport.offsetTop:0)+bar.offsetHeight+12;
+    if(r.top>=top)return;
+    let p=a.parentElement;
+    while(p&&p!==document.body&&p!==document.documentElement&&!(p.scrollHeight>p.clientHeight&&/auto|scroll/.test(getComputedStyle(p).overflowY)))p=p.parentElement;
+    const d=r.top-top;
+    if(p&&p!==document.body&&p!==document.documentElement)p.scrollTop+=d;else window.scrollBy(0,d);
+  }
+  const later=()=>{clearTimeout(t);t=setTimeout(fix,60)};
+  document.addEventListener('input',later,true);
+  document.addEventListener('keyup',later,true);
+  if(window.visualViewport)visualViewport.addEventListener('resize',later);
 })();
 </script>
 </body>
