@@ -126,7 +126,7 @@ h1{font-size:30px;font-weight:800}
 .tag.late{background:var(--bad);color:#fff}
 /* nav + modal */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.bnav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bnav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 .bnav button{padding:13px 0 11px;font-size:11px;font-weight:600;color:var(--muted);border-top:3px solid transparent}
 .bnav button.on{color:var(--accent);border-top-color:var(--accent)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
@@ -215,8 +215,8 @@ button:active:not(:disabled){transform:scale(.95)}
 /* dock */
 .dock{position:fixed;bottom:0;left:0;right:0;z-index:5;background:rgba(16,19,24,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 body.kb .dock{transform:translateY(110%)}
-.dk-in{position:relative;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
-.dk-ind{position:absolute;top:6px;bottom:6px;inset-inline-start:calc(var(--i,0)*100%/5);width:calc(100%/5);padding:0 3px;transition:inset-inline-start .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
+.dk-in{position:relative;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
+.dk-ind{position:absolute;top:6px;bottom:6px;inset-inline-start:calc(var(--i,0)*100%/6);width:calc(100%/6);padding:0 3px;transition:inset-inline-start .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
 .dk-ind::before{content:"";display:block;height:100%;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .dk-b{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;color:var(--muted);font-size:10.5px;font-weight:600;min-width:0}
 .dk-b span{white-space:nowrap;transition:color .25s}
@@ -1598,7 +1598,7 @@ const monthName=d=>parse(d).toLocaleDateString(LOC,{month:'long'});
 const monthsOfYear=y=>[...Array(12)].map((_,m)=>daysBetween(new Date(y,m,1),new Date(y,m+1,0)));
 
 const PR=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['study','الدراسة'],['social','Social']];
+const TABS=[['home','الرئيسية'],['prayers','الصلوات'],['habit','Habits'],['study','الدراسة'],['social','Social'],['mony','mony']];
 
 let data={prayers:{},habit:{},notes:{},docs:[],days:{},hnotes:{},hgoal:0,quran:{},hcol:'#4FC48B',hbad:'#F2726C'};
 let ui={tab:'home',period:'day',anchor:today(),modal:null,confirm:null,focus:null,editing:null,anim:false,pop:null,sot:'ct'};
@@ -1882,7 +1882,7 @@ function fixData(){
   so.vgoal=Math.round(+so.vgoal)>0?Math.round(+so.vgoal):100;so.wg=+so.wg||3;so.last=+so.last||0;
   if(!data.days||typeof data.days!=='object')data.days={};
   if(!data.sem||typeof data.sem!=='object'||Array.isArray(data.sem))data.sem={};
-  ['s3','s4'].forEach(k=>{if(!data.sem[k]||typeof data.sem[k]!=='object'||Array.isArray(data.sem[k]))data.sem[k]={};if(!data.sem[k].days||typeof data.sem[k].days!=='object'||Array.isArray(data.sem[k].days))data.sem[k].days={}});
+  ['s3','s4','mony'].forEach(k=>{if(!data.sem[k]||typeof data.sem[k]!=='object'||Array.isArray(data.sem[k]))data.sem[k]={};if(!data.sem[k].days||typeof data.sem[k].days!=='object'||Array.isArray(data.sem[k].days))data.sem[k].days={}});
   if(!data.hnotes||typeof data.hnotes!=='object'||Array.isArray(data.hnotes))data.hnotes={};
   data.hgoal=+data.hgoal||0;
   if(!data.fin||typeof data.fin!=='object'||Array.isArray(data.fin))data.fin={};
@@ -2636,7 +2636,7 @@ const tbRows=()=>{const o=tbOrder()||tbAll(),hid=tbHid();
 function tbModal(){return`<div class="ov" data-act="ovclose"><div class="sheet tbs" role="dialog" aria-modal="true"><h3>ترتيب الأدوات</h3><p class="muted" style="font-size:13px;margin:4px 0 10px">الأعلى = أول الشريط. ↑ للتقديم و↓ للتأخير، ويمكنك إخفاء ما لا تستعمله.</p><div class="tbl">${tbRows()}</div><div class="acts"><button class="btn" data-act="close">تم</button><button class="btn ghost" data-act="tbrs">الترتيب الافتراضي</button></div></div></div>`}
 const tbRefresh=()=>{const el=document.querySelector('.tbl');if(el)el.innerHTML=tbRows()};
 const HK=['day','week','month'];
-const semKey=()=>null;
+const semKey=()=>ui.tab==='mony'?'mony':null;
 const DD=()=>{const k=semKey();return k&&data.sem&&data.sem[k]?data.sem[k].days:data.days};
 const dayLines=d=>{const doc=DD()[d];return doc?doc.blocks.filter(b=>b.type!=='divider').map(b=>({t:stripHtml(b.html),c:b.type==='check',x:b.done,n:b.type==='check'?stripHtml(b.note):'',h:/^h\d$/.test(b.type),i:b.type==='bullet'||b.type==='number'})).filter(l=>l.t):[]};
 const dayHas=d=>{const doc=DD()[d];return !!doc&&(!!(doc.title||'').trim()||dayLines(d).length>0)};
@@ -2761,7 +2761,7 @@ function viewHome(){
 const SEMN={s3:'S3',s4:'S4'};
 const semTemplate=()=>[{id:uid(),type:'text',html:'',done:false}];
 function viewSem(k){
-  const head=`<div class="hn-h" style="margin-top:12px"><b>${SEMN[k]} · Informatique</b></div>`;
+  const head='';
   if(isPC()){ui.period='day';return`<div class="semv">${head}${pcPlanner(edHtml(ui.anchor,k))}</div>`}
   if(ui.period==='year')ui.period='month';
   if(ui.period==='week')return`<div class="semv">${head}${periodBar(HK)}${homeWeek()}</div>`;
@@ -3339,6 +3339,7 @@ ICON.sleep='<path d="M3 19v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 15.
 ICON.board='<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/>';
 ICON.money='<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="13.5" r="1.2"/>';
 ICON.social='<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>';
+ICON.mony='<circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .900-3 2.200 0 3 6 1.500 6 4.500 0 1.300-1.300 2.300-3 2.300-1.500 0-2.700-.600-3.200-1.700M12 5.800v12.400"/>';
 const ico=k=>`<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 function buildNav(){
   $('#nav').innerHTML=`<div class="dk-in" id="dk"><span class="dk-ind"></span>${TABS.map(([k,n])=>`<button class="dk-b" data-act="tab" data-v="${k}" data-t="${k}">${ico(k)}<span>${n}</span></button>`).join('')}</div>`;
@@ -3359,18 +3360,19 @@ function stickyFix(){
 addEventListener('resize',()=>{try{stickyFix()}catch(e){}});
 /* ---------- render ---------- */
 function render(){
-  const V={acc:viewAcc,home:viewHome,prayers:viewPrayers,habit:viewHabit,study:viewStudy,social:viewSocial,money:viewMoney};
+  const V={acc:viewAcc,home:viewHome,prayers:viewPrayers,habit:viewHabit,study:viewStudy,social:viewSocial,money:viewMoney,mony:()=>viewSem('mony')};
   const anim=ui.anim;ui.anim=false;
-  const title=ui.tab==='home'?'':ui.tab==='acc'?'<h1 class="ptitle">المحاسبة السنوية</h1>':`<h1 class="ptitle">${TABS.find(t=>t[0]===ui.tab)[1]}</h1>`;
+  const title=ui.tab==='home'||ui.tab==='mony'?'':ui.tab==='acc'?'<h1 class="ptitle">المحاسبة السنوية</h1>':`<h1 class="ptitle">${TABS.find(t=>t[0]===ui.tab)[1]}</h1>`;
   $('#app').innerHTML=`<div class="page ${anim?'enter':''} ${(ui.tab==='home'||semKey())?'pgw':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${typeof tkBanner==='function'?tkBanner():''}${V[ui.tab]()}</div>`;
   updateNav();
   if(ui.tab==='home')mountHome();
-  if(isPC()&&(ui.tab==='home'||(ui.tab==='study'&&semKey())))mountPL();
+  if(isPC()&&(ui.tab==='home'||semKey()))mountPL();
   if(ui.tab==='habit'){if(ui.hb==='sl')mountSleep();else if(ui.hb==='ey')mountStudy();else mountHabit()}
   if(ui.tab==='prayers')mountPrayers();
   if(ui.tab==='acc')mountAcc();
   if(ui.tab==='social')mountSocial();
-  if(ui.tab==='study'){mountStudy();if(semKey()&&ui.period==='day')mountSem()}
+  if(ui.tab==='study')mountStudy();
+  if(semKey()&&ui.period==='day')mountSem();
   if(ui.tab==='social')mountVid();
   stickyFix();
   $('#modal').innerHTML=ui.modal?modalHtml():'';
