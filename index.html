@@ -1574,6 +1574,7 @@ body.pc .pz-chip{min-width:96px;padding:7px 12px}
 <style>
 .slash{z-index:30!important}
 body:not(.pc) .day .ed-blocks{padding-inline:0!important}
+.bt .hl-empty{background:transparent!important;padding:0!important}
 .blk.nobg .bt{background:transparent!important;padding-inline:0!important}
 </style>
 </head>
@@ -5223,6 +5224,9 @@ setInterval(tick,15000);setTimeout(tick,1500);
 (function(){
   /* no colour box on empty lines */
   const clean=()=>document.querySelectorAll('.blk[data-bg],.blk.nobg').forEach(b=>{const t=b.querySelector('.bt');if(t)b.classList.toggle('nobg',b.hasAttribute('data-bg')&&!t.textContent.replace(/\u200B/g,'').trim())});
+  const marks=()=>document.querySelectorAll('.bt mark,.bt [class*="b-"]').forEach(m=>m.classList.toggle('hl-empty',!m.textContent.replace(/[\s\u200B\u200C\u200D\u200E\u200F\u2060\uFEFF]/g,'')));
+  new MutationObserver(marks).observe(document.body,{subtree:true,childList:true,characterData:true});
+  marks();
   new MutationObserver(clean).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-bg']});
   clean();
   /* keep the page where it is when using the format tools */
