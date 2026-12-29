@@ -1571,6 +1571,11 @@ body.pc .pz-chip{min-width:96px;padding:7px 12px}
 .page.enter .ctf,.page.enter .ctdh{animation:ctup .45s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.cts>i,.rr,.ctd,.cty,.cti,.ctsteps i,.ctbar i,.ctf,.ctdh,.ctnote i{animation:none!important}}
 </style>
+<style>
+.slash{z-index:30!important}
+body:not(.pc) .day .ed-blocks{padding-inline:0!important}
+.blk.nobg .bt{background:transparent!important;padding-inline:0!important}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="tb-in"><span class="brand">My Life</span><div class="tb-btns"><button class="icb vmode" data-act="vmode" aria-label="التبديل بين نسخة الكمبيوتر ونسخة الهاتف" title="نسخة الكمبيوتر / الهاتف"><svg class="i-pc" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i-ph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></button><button class="icb" data-act="accopen" aria-label="المحاسبة السنوية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6M9 13.2l2 2 4-4.4"/></svg></button><button class="icb" data-act="modal" data-v="lock" aria-label="قفل التطبيق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button class="icb" data-act="modal" data-v="backup" aria-label="نسخة احتياطية / استيراد"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19h14"/></svg></button></div></div></header>
@@ -1591,6 +1596,7 @@ const today=()=>fmt(new Date());
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOC='ar-DZ-u-nu-latn';
+const LH=()=>ui.tab==='home'?'en-US':LOC;
 const nf=n=>Math.round(n).toLocaleString('en-US');
 const money=n=>`<bdi dir="ltr">${n<0?'-':''}${nf(Math.abs(n))} دج</bdi>`;
 const daysBetween=(s,e)=>{const r=[];for(let d=new Date(s);d<=e;d=addDays(d,1))r.push(fmt(d));return r};
@@ -1883,6 +1889,10 @@ function fixData(){
   if(!data.days||typeof data.days!=='object')data.days={};
   if(!data.sem||typeof data.sem!=='object'||Array.isArray(data.sem))data.sem={};
   ['s3','s4','mony'].forEach(k=>{if(!data.sem[k]||typeof data.sem[k]!=='object'||Array.isArray(data.sem[k]))data.sem[k]={};if(!data.sem[k].days||typeof data.sem[k].days!=='object'||Array.isArray(data.sem[k].days))data.sem[k].days={}});
+  {const M=data.sem.mony.days,P='2000-01-01',old=Object.keys(M).filter(d=>d!==P).sort();
+   if(old.length){const t=M[P]||{title:'',blocks:[],updated:0},seen=new Set(t.blocks.map(b=>b.id));
+     old.forEach(d=>{((M[d]||{}).blocks||[]).forEach(b=>{if(!seen.has(b.id)){seen.add(b.id);t.blocks.push(b)}});delete M[d]});
+     t.updated=Date.now();M[P]=t}}
   if(!data.hnotes||typeof data.hnotes!=='object'||Array.isArray(data.hnotes))data.hnotes={};
   data.hgoal=+data.hgoal||0;
   if(!data.fin||typeof data.fin!=='object'||Array.isArray(data.fin))data.fin={};
@@ -2006,9 +2016,9 @@ function range(){
 }
 function label(){
   const{s,e}=range(),o={day:'numeric',month:'long'};
-  if(ui.period==='day')return s.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  if(ui.period==='week')return`${s.toLocaleDateString(LOC,o)} – ${e.toLocaleDateString(LOC,o)}`;
-  if(ui.period==='month')return s.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+  if(ui.period==='day')return s.toLocaleDateString(LH(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(ui.period==='week')return`${s.toLocaleDateString(LH(),o)} – ${e.toLocaleDateString(LH(),o)}`;
+  if(ui.period==='month')return s.toLocaleDateString(LH(),{month:'long',year:'numeric'});
   return String(s.getFullYear());
 }
 function shift(n){
@@ -2029,7 +2039,7 @@ const inRange=(d,days)=>d>=days[0]&&d<=days[days.length-1];
 const empty=t=>`<div class="empty">${t}</div>`;
 function calendar(days,cell){
   const lead=parse(days[0]).getDay();
-  const heads=[0,1,2,3,4,5,6].map(i=>`<div class="ch">${new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'short'})}</div>`).join('');
+  const heads=[0,1,2,3,4,5,6].map(i=>`<div class="ch">${new Date(2023,0,1+i).toLocaleDateString(LH(),{weekday:'short'})}</div>`).join('');
   return`<div class="cal">${heads}${'<div></div>'.repeat(lead)}${days.map(cell).join('')}</div>`;
 }
 
@@ -2648,7 +2658,7 @@ function homeWeek(){
   return head+'<div class="wdgrid">'+days.map(d=>{
     const L=dayLines(d),dt=parse(d),doc=DD()[d],p=dayProg(d),ttl=doc&&(doc.title||'').trim();
     const rows=L.slice(0,9).map(l=>l.c?`<div class="wl ck ${l.x?'dn':''}"><i class="wk">${l.x?'✓':''}</i><span>${esc(l.t)}${l.n?`<small class="wn">${esc(l.n)}</small>`:''}</span></div>`:l.h?`<div class="wl hd"><span>${esc(l.t)}</span></div>`:`<div class="wl"><i class="bl"></i><span>${esc(l.t)}</span></div>`).join('');
-    return`<button class="wd ${d===t?'today':''} ${d>t?'fut':''}" data-act="openday" data-d="${d}"><div class="wd-h"><span class="wd-n"><b>${+d.slice(8)}</b><small>${dt.toLocaleDateString(LOC,{weekday:'long'})}</small></span><span class="wd-t">${ttl?esc(ttl):(d===t?'اليوم':'')}</span>${p.t?`<span class="wd-c ${p.d===p.t?'ok':''}">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="wd-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}${L.length?`<div class="wd-b">${rows}${L.length>9?`<div class="wl more">+${L.length-9} أخرى</div>`:''}</div>`:'<div class="wd-e">فارغ — اضغط للكتابة</div>'}</button>`;
+    return`<button class="wd ${d===t?'today':''} ${d>t?'fut':''}" data-act="openday" data-d="${d}"><div class="wd-h"><span class="wd-n"><b>${+d.slice(8)}</b><small>${dt.toLocaleDateString(LH(),{weekday:'long'})}</small></span><span class="wd-t">${ttl?esc(ttl):(d===t?'اليوم':'')}</span>${p.t?`<span class="wd-c ${p.d===p.t?'ok':''}">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="wd-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}${L.length?`<div class="wd-b">${rows}${L.length>9?`<div class="wl more">+${L.length-9} أخرى</div>`:''}</div>`:'<div class="wd-e">فارغ — اضغط للكتابة</div>'}</button>`;
   }).join('')+'</div>';
 }
 function homeMonth(){
@@ -2692,11 +2702,11 @@ function plLines(L,max){
 function plCell(d,wk){
   const t=today(),L=dayLines(d),p=dayProg(d),dt=parse(d);
   const cls=['plc',d===t?'today':'',d===ui.anchor?'sel':'',d<t?'past':'',d>t?'fut':'',L.length?'has':'',d<t&&p.d<p.t?'late':'',p.t&&p.d===p.t?'all':''].filter(Boolean).join(' ');
-  return`<button class="${cls}" data-act="pcpick" data-d="${d}"><div class="plc-h"><b>${+d.slice(8)}</b>${wk?`<small>${dt.toLocaleDateString(LOC,{weekday:'long'})}</small>`:''}${p.t?`<span class="plc-c">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="plc-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}<div class="plc-b">${plLines(L,wk?16:3)}</div></button>`;
+  return`<button class="${cls}" data-act="pcpick" data-d="${d}"><div class="plc-h"><b>${+d.slice(8)}</b>${wk?`<small>${dt.toLocaleDateString(LH(),{weekday:'long'})}</small>`:''}${p.t?`<span class="plc-c">${p.d}/${p.t}</span>`:''}</div>${p.t?`<div class="plc-pb"><i style="width:${p.d/p.t*100}%"></i></div>`:''}<div class="plc-b">${plLines(L,wk?16:3)}</div></button>`;
 }
 function plGridHtml(){
   const wk=ui.pcg==='week',days=wk?pcWeekDays():pcMonthDays();
-  const heads=[0,1,2,3,4,5,6].map(i=>`<div class="plgh">${new Date(2023,0,1+i).toLocaleDateString(LOC,{weekday:'long'})}</div>`).join('');
+  const heads=[0,1,2,3,4,5,6].map(i=>`<div class="plgh">${new Date(2023,0,1+i).toLocaleDateString(LH(),{weekday:'long'})}</div>`).join('');
   const lead=wk?0:parse(days[0]).getDay();
   return`<div class="plg ${wk?'wide':''}">${heads}${'<div></div>'.repeat(lead)}${days.map(d=>plCell(d,wk)).join('')}</div>`;
 }
@@ -2718,14 +2728,14 @@ function plStatsHtml(){
 <div class="pz-chip pc"><b>${pc}%</b><div class="pz-pbar"><i style="width:${pc}%"></i></div></div>`;
 }
 function plListsHtml(){
-  const x=plData(),dl=d=>parse(d).toLocaleDateString(LOC,{weekday:'short',day:'numeric'});
+  const x=plData(),dl=d=>parse(d).toLocaleDateString(LH(),{weekday:'short',day:'numeric'});
   const col=(ttl,cls,arr,emp)=>`<section class="pz-list ${cls}"><h4><span>${ttl}</span><em>${arr.length}</em></h4><div class="pz-rows">${arr.length?arr.map(r=>`<button class="pzr" data-act="pcpick" data-d="${r.d}"><i class="pzr-d">${dl(r.d)}</i><span>${esc(r.t)}${r.n?`<small>${esc(r.n)}</small>`:''}</span></button>`).join(''):`<p class="pz-emp">${emp}</p>`}</div></section>`;
   return col('ما أنجزته','ok',x.R.done,'لم تُنجز مهمة بعد هذا الشهر')+col('ما بقي ولم يُنجز','late',x.R.late,'لا شيء متأخر 👌')+col('القادم والمخطط له','next',x.R.next,'لا مهام مخططة للأيام القادمة');
 }
 function plPanelSub(){const p=dayProg(ui.anchor);return p.t?`<bdi>${p.d}/${p.t}</bdi> مهام منجزة`:'اكتب خطة يومك'}
 function pcPlanner(ed){
   const wk=ui.pcg==='week',a=parse(ui.anchor),o={day:'numeric',month:'long'};
-  const title=wk?(()=>{const w=pcWeekDays();return '<bdi>'+parse(w[0]).toLocaleDateString(LOC,o)+'</bdi> – <bdi>'+parse(w[6]).toLocaleDateString(LOC,o)+'</bdi>'})():a.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+  const title=wk?(()=>{const w=pcWeekDays();return '<bdi>'+parse(w[0]).toLocaleDateString(LH(),o)+'</bdi> – <bdi>'+parse(w[6]).toLocaleDateString(LH(),o)+'</bdi>'})():a.toLocaleDateString(LH(),{month:'long',year:'numeric'});
   const p=dayProg(ui.anchor);
   return`<div class="pz">
 <div class="pz-top">
@@ -2736,7 +2746,7 @@ function pcPlanner(ed){
 </div>
 <div class="pz-main">
 <div class="pz-gridw" id="plgrid">${plGridHtml()}</div>
-<aside class="pz-panel"><div class="pz-ph"><div><b>${a.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})}</b><small id="plps">${plPanelSub()}</small></div><div class="pz-pn"><button data-act="shift" data-v="-1" aria-label="اليوم السابق">›</button><button data-act="shift" data-v="1" aria-label="اليوم التالي">‹</button></div></div>${ed}</aside>
+<aside class="pz-panel"><div class="pz-ph"><div><b>${a.toLocaleDateString(LH(),{weekday:'long',day:'numeric',month:'long'})}</b><small id="plps">${plPanelSub()}</small></div><div class="pz-pn"><button data-act="shift" data-v="-1" aria-label="اليوم السابق">›</button><button data-act="shift" data-v="1" aria-label="اليوم التالي">‹</button></div></div>${ed}</aside>
 </div>
 <div class="pz-lists" id="pllists">${plListsHtml()}</div>
 </div>`;
@@ -2761,6 +2771,7 @@ function viewHome(){
 const SEMN={s3:'S3',s4:'S4'};
 const semTemplate=()=>[{id:uid(),type:'text',html:'',done:false}];
 function viewSem(k){
+  if(k==='mony')return`<div class="semv">${edHtml('2000-01-01',k)}</div>`;
   const head='';
   if(isPC()){ui.period='day';return`<div class="semv">${head}${pcPlanner(edHtml(ui.anchor,k))}</div>`}
   if(ui.period==='year')ui.period='month';
@@ -3366,13 +3377,13 @@ function render(){
   $('#app').innerHTML=`<div class="page ${anim?'enter':''} ${(ui.tab==='home'||semKey())?'pgw':''}"${ui.tab==='habit'?(ui.hb==='sl'?sleepAccent():ui.hb==='ey'?'':' style="--accent:var(--hcol);--accent-ink:var(--hink);--bad:var(--hbadc)"'):''}>${title}${bkBanner()}${typeof tkBanner==='function'?tkBanner():''}${V[ui.tab]()}</div>`;
   updateNav();
   if(ui.tab==='home')mountHome();
-  if(isPC()&&(ui.tab==='home'||semKey()))mountPL();
+  if(isPC()&&(ui.tab==='home'))mountPL();
   if(ui.tab==='habit'){if(ui.hb==='sl')mountSleep();else if(ui.hb==='ey')mountStudy();else mountHabit()}
   if(ui.tab==='prayers')mountPrayers();
   if(ui.tab==='acc')mountAcc();
   if(ui.tab==='social')mountSocial();
   if(ui.tab==='study')mountStudy();
-  if(semKey()&&ui.period==='day')mountSem();
+  if(semKey()&&(ui.tab==='mony'||ui.period==='day'))mountSem();
   if(ui.tab==='social')mountVid();
   stickyFix();
   $('#modal').innerHTML=ui.modal?modalHtml():'';
@@ -5206,6 +5217,19 @@ setInterval(tick,15000);setTimeout(tick,1500);
   document.addEventListener('input',later,true);
   document.addEventListener('keyup',later,true);
   if(window.visualViewport)visualViewport.addEventListener('resize',later);
+})();
+</script>
+<script>
+(function(){
+  /* no colour box on empty lines */
+  const clean=()=>document.querySelectorAll('.blk[data-bg],.blk.nobg').forEach(b=>{const t=b.querySelector('.bt');if(t)b.classList.toggle('nobg',b.hasAttribute('data-bg')&&!t.textContent.replace(/\u200B/g,'').trim())});
+  new MutationObserver(clean).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-bg']});
+  clean();
+  /* keep the page where it is when using the format tools */
+  let y=null;
+  const inTools=e=>e.target.closest&&e.target.closest('.ed-tools,.slash');
+  addEventListener('pointerdown',e=>{y=inTools(e)?window.scrollY:null},true);
+  addEventListener('click',e=>{if(y===null||!inTools(e))return;const k=y;[0,80,250].forEach(ms=>setTimeout(()=>window.scrollTo(0,k),ms))},true);
 })();
 </script>
 </body>
